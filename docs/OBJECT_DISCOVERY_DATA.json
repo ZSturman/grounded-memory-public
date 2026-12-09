@@ -1,0 +1,1789 @@
+{
+  "source": "https://storage.googleapis.com/openimages/web/download_v7.html",
+  "splits": {
+    "development": [
+      {
+        "id": "419d0f32d305cbd0",
+        "artist": "dennis crowley",
+        "page": "https://www.flickr.com/photos/dpstyles/9329736780",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "419d0f32d305cbd0_m02p5f1q_fbb980fb.png",
+            "label": "coffee cup",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "d6e868a8bde058943de3d9950b380162cc7eaf7e3029f1c304e4bef5ae6fce34"
+          },
+          {
+            "mask": "419d0f32d305cbd0_m03q5c7_656db89b.png",
+            "label": "saucer",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "9b8bb1a74ec137b8cfc92c590018b18f8797518a47d76d4e8cb70abdfa9be5f2"
+          },
+          {
+            "mask": "419d0f32d305cbd0_m03q5c7_f8e581cf.png",
+            "label": "saucer",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "9481cf37ac54cd6cd47c3f4e47bb0f259043f8589339b7f02ef3c14eb5b6d7e7"
+          },
+          {
+            "mask": "419d0f32d305cbd0_m02p5f1q_5e91c871.png",
+            "label": "coffee cup",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "0970799a7f93a4bc1e28efffa0c3e27c3bc7fa5aea449faa4ccfa24b0dbbf330"
+          },
+          {
+            "mask": "419d0f32d305cbd0_m02vqfm_ffaccca1.png",
+            "label": "coffee",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "eb12f03cfe833ab6a19def9370e8f0ce4706f2d48a8ad92a0c4e079eae4c00d7"
+          },
+          {
+            "mask": "419d0f32d305cbd0_m07clx_070ed83d.png",
+            "label": "tea",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4256bbe84d12be0b23a7c022018260a739bcef4afd471768e242762dbd52fb2b"
+          }
+        ],
+        "sha256": "696cc6be874560a9cd07674378ea1cc2c36000084ea9a8c2672bcb36352b9c43"
+      },
+      {
+        "id": "446d0255587e7fce",
+        "artist": "~Pawsitive~Candie_N",
+        "page": "https://www.flickr.com/photos/scjn/2898983417",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "446d0255587e7fce_m0fly7_10a66406.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "be47cd7b93979aac5ec14cffaa2f0f1e81d74a3f81e055c1df991716ae31939b"
+          },
+          {
+            "mask": "446d0255587e7fce_m0fly7_130bd8a1.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "32b53f2bfde712f46c8466cd71f886908d9935325717bc2639251d64e0a5a453"
+          },
+          {
+            "mask": "446d0255587e7fce_m0fly7_c65332b5.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "9be7b92ac5fa63eca8c7ab609b3b4fdd4a46449948d54cca87761e6f109a841d"
+          },
+          {
+            "mask": "446d0255587e7fce_m0fly7_5622a5ef.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "9dbfc67669b2533d8aa1f0d89f642464780fb29188b760dc82ba0b885db00b8d"
+          },
+          {
+            "mask": "446d0255587e7fce_m0fly7_30999654.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "c01fe869f2089082347078fcf3c373051a78281aea13e0606643d46062d884d2"
+          },
+          {
+            "mask": "446d0255587e7fce_m07mhn_f8942910.png",
+            "label": "trousers",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "08064b03d1469a1bcb972a85f757560c2caf38834c4b5d8ad01af65921ad5dfb"
+          },
+          {
+            "mask": "446d0255587e7fce_m03k3r_fec88585.png",
+            "label": "horse",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "f4364ba07e35dfe0a1e108d9647c261908dd043120e632995ab516625a77b3fe"
+          },
+          {
+            "mask": "446d0255587e7fce_m07mhn_2d08a238.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "e9aa8aa0f3093db0bf55d7bbd3e37c8fb2aa5ce1018750176ff81f29fba793ca"
+          }
+        ],
+        "sha256": "70bb400df2fa2259f7c701ada81bcbeb503f1c557ce8e59d10608f4c020f3f87"
+      },
+      {
+        "id": "450ec03ca23c48ee",
+        "artist": "EaglebrookSchool",
+        "page": "https://www.flickr.com/photos/eaglebrook/17220306019",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "450ec03ca23c48ee_m01bfm9_09c0a024.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "5e0c4f3897beedfe68c2c11e366826e91b8baef745ee26356c04daa35537cf85"
+          },
+          {
+            "mask": "450ec03ca23c48ee_m07mhn_4a8eb7f1.png",
+            "label": "trousers",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "993aa594160329fd98ff290c27a46208642bea8e51315c6fcc174e92f38a655f"
+          },
+          {
+            "mask": "450ec03ca23c48ee_m0fly7_d237338c.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "c07a8a5000d9b5d976116340ab67ccc731b0582bd69e2f62a8fa1a092d13a8a2"
+          },
+          {
+            "mask": "450ec03ca23c48ee_m07mhn_66cb1e78.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "9030c18142e920249e67d6194ac6b4138ee3a6152a6c00e7d77f414cc3071e71"
+          },
+          {
+            "mask": "450ec03ca23c48ee_m07mhn_518739f1.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "b1a0a0dc1e7dce926db21bf9e182f47aa0c9ff8e4edee38d2bbf329b455e4a4d"
+          }
+        ],
+        "sha256": "e75b0f1f2c61f66a0e9e6ee90f3963b658f2d1984129af5ce39bdb51593164fc"
+      },
+      {
+        "id": "48c23ee234f733eb",
+        "artist": "Charley On The Go",
+        "page": "https://www.flickr.com/photos/charleyonthego/7601560392",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "48c23ee234f733eb_m01bfm9_4c758cdf.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "da4246a282262d310d8505386976dae90876a267085361c478bbf7361da5a344"
+          },
+          {
+            "mask": "48c23ee234f733eb_m01bfm9_e742597c.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "84ab2bf4d217d4c04793c6c340cd028efee2d00bc28e3495b6d0c4ab9388eca7"
+          },
+          {
+            "mask": "48c23ee234f733eb_m09j2d_b48cc436.png",
+            "label": "clothing",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "48f53ea343ccf35a3cbb7117d815c7527580e7fdf9bd4878c14820846dbea180"
+          },
+          {
+            "mask": "48c23ee234f733eb_m0fly7_a1218074.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "3cd7cdca4dbf043c6062a67d92c244771df1cfa59c89e9b345d62092cadc486d"
+          },
+          {
+            "mask": "48c23ee234f733eb_m01bfm9_a2877778.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "c9a84e25db73ca092dcdc4d901338ff3a5f1553a0c07cb26592d28e179993224"
+          }
+        ],
+        "sha256": "d7ab746fb3c85782fb9d7dd60502a3f23ecfd0fb7f4ffa6a694000ad4bf76cd7"
+      },
+      {
+        "id": "48abd1db27d7de96",
+        "artist": "Walter",
+        "page": "https://www.flickr.com/photos/walterpro/14552247896",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "48abd1db27d7de96_m01gkx__68078a52.png",
+            "label": "swimwear",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "62ee6506a61fbc331d6c13f741f8ae3ee507de50fdfdc265d14a9f8ecf905df9"
+          },
+          {
+            "mask": "48abd1db27d7de96_m03bt1vf_455191c0.png",
+            "label": "woman",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "5faedb095709e7b3c2f94209b54cc6ec57d2dc8f698a9b3fb362f92fabb72a94"
+          },
+          {
+            "mask": "48abd1db27d7de96_m0l3ms_9a4b576c.png",
+            "label": "balance beam",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "72035a5287b7cd572e52325ccac3bae54514b9bbdb4dbbd7e5529cec278706e5"
+          },
+          {
+            "mask": "48abd1db27d7de96_m02p0tk3_e1591558.png",
+            "label": "human body",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "6273aabc98e87bfaef5246ccb11dea97914ed935860aac1b3fffad708b96f1bd"
+          }
+        ],
+        "sha256": "daab836ecec3e95026706b0b02b877b375bf8cd47ce71734e9b9097736024509"
+      },
+      {
+        "id": "45c29840b5a4f737",
+        "artist": "victorialeaphoto",
+        "page": "https://www.flickr.com/photos/victorialeaphoto/15070211390",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "45c29840b5a4f737_m01gkx__38fe96cb.png",
+            "label": "swimwear",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "f5612a9da998820de07a47d13707d59db46baceef0b73b75034ac16e6d16e6dc"
+          },
+          {
+            "mask": "45c29840b5a4f737_m01gkx__cea16619.png",
+            "label": "swimwear",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "75ab712dc8b40f55b2f1cfb3f7090eee31fa980be879541f72db46f6c8368855"
+          },
+          {
+            "mask": "45c29840b5a4f737_m01gkx__6f3e2f20.png",
+            "label": "swimwear",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "b70ab6826b863e9377c730afc1ebe64ee40b95042e88f8a5577ffb14f3ac12d5"
+          },
+          {
+            "mask": "45c29840b5a4f737_m01d40f_2d9aaf70.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "2d479a62a70bc58fe04b09c518e6beaae45c793aa8afca55a724d62d0ef227c8"
+          },
+          {
+            "mask": "45c29840b5a4f737_m02p0tk3_5f846e6b.png",
+            "label": "human body",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "7f4a6ab392cfb2f68b7919010d5a7e933ce91896655abb3574a35116b8ee3107"
+          },
+          {
+            "mask": "45c29840b5a4f737_m05r655_a8691670.png",
+            "label": "girl",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "42e72ff3bcd2bc91d1113f27245e4c07eb918b161bdfef06ac22b03bc75333d1"
+          },
+          {
+            "mask": "45c29840b5a4f737_m01gkx__6d5e28cb.png",
+            "label": "swimwear",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "69dc6ace28ca1e23fbc63f0842cfe240cdf1b23317276d73d4e824707942a6d7"
+          }
+        ],
+        "sha256": "f63526439ef5dc4957a2a6eabd512447f8974106ec8da8de8bb14ffcfbb40878"
+      },
+      {
+        "id": "451e7ba901ad661d",
+        "artist": "Melinda",
+        "page": "https://www.flickr.com/photos/melindasutton/6217529284",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "451e7ba901ad661d_m01fb_0_5f1d3900.png",
+            "label": "bagel",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "473d4a2497da75a17f6296c359922258af26b779970dd055fff045c1238c90d5"
+          },
+          {
+            "mask": "451e7ba901ad661d_m01f91__b69f787f.png",
+            "label": "pretzel",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "527ff852fed82cca4608b7a0d509727690a8acad8ded6c57078cf0db9b87fe0a"
+          },
+          {
+            "mask": "451e7ba901ad661d_m0hnyx_3a5dba84.png",
+            "label": "pastry",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "bdbc4d15e069e1fd65c56b51f3270b3ac2f2ae602cc6e2118b6373ca22768e4c"
+          },
+          {
+            "mask": "451e7ba901ad661d_m01fb_0_54e617f0.png",
+            "label": "bagel",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4f51e9ce2f20fab35816c0db731f7e53ae65cd040eb68d5b4dc8aad3663fd977"
+          }
+        ],
+        "sha256": "85c27d5a4ac36e6057743b651d7f7a6cf9494ecce58564dcb453f60562fcebad"
+      },
+      {
+        "id": "4519876dccf2ad06",
+        "artist": "tndhk",
+        "page": "https://www.flickr.com/photos/30081184@N02/3735798880",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "4519876dccf2ad06_m01fh4r_64a640f2.png",
+            "label": "teapot",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "1a01c5b461e80c42350bce881654f5d04c0c2375cde2efcf43f662978c23269a"
+          },
+          {
+            "mask": "4519876dccf2ad06_m03s_tn_1203e9d0.png",
+            "label": "kettle",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "2a5ac8de6ee3727d71b6cf40659530db44322be044cf80d9c8f3456a9547b2f1"
+          },
+          {
+            "mask": "4519876dccf2ad06_m04kkgm_0452b003.png",
+            "label": "bowl",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "1bf30175994f0f3a5419cd38979fdb7a4fead757a594b3e0b4865372b62c481f"
+          },
+          {
+            "mask": "4519876dccf2ad06_m04kkgm_08c367b0.png",
+            "label": "bowl",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "2ea59ecf7fc8b81a30e644acba991b41ca30f9febafd8a3d9c7355fb06ee27cd"
+          },
+          {
+            "mask": "4519876dccf2ad06_m04kkgm_1c19c301.png",
+            "label": "bowl",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "af121804deb952af6a462d581e45897ab1c060ee6a203464ab1714469fcc2b57"
+          }
+        ],
+        "sha256": "e042621017be88b795958ac98c7deb624f1a0788bb9ccf9e2d890bd059d5cf6b"
+      },
+      {
+        "id": "4f86649038e628b3",
+        "artist": "Samantha",
+        "page": "https://www.flickr.com/photos/s-a-m/4563082138",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "4f86649038e628b3_m01xyhv_fd7d4285.png",
+            "label": "suit",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "62cabd5db851389bb3a080e27b99f1655be6ab39bfb641d7a22a7a7740864d34"
+          },
+          {
+            "mask": "4f86649038e628b3_m01n4qj_97f2a43c.png",
+            "label": "shirt",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "1e678835446a33c7288c0727bb724a905d8c026e999b585d1c40e68594b80ed0"
+          },
+          {
+            "mask": "4f86649038e628b3_m0fly7_f3b40fce.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "6ec5ef8832143c0bac30d3f5589ecc22e1e244b64e6b47c2516ae0c4628843aa"
+          },
+          {
+            "mask": "4f86649038e628b3_m07mhn_2325d30a.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "22a8c231ba7a8c7f2acde609021d6bfa6c0ac86dd11801726cfc4bcf791e3328"
+          },
+          {
+            "mask": "4f86649038e628b3_m07mhn_0293ce05.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "e808dbad7e37a6b1df692b87a0bf8bfa81a672a1c16cd81fe9221d35ecc887cd"
+          },
+          {
+            "mask": "4f86649038e628b3_m080hkjn_1aa9b9b3.png",
+            "label": "handbag",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "e07202502fe155b471a902b81e5e23aa0a6b5b74a906052089ef7e19f0b821ad"
+          }
+        ],
+        "sha256": "b25c91b5bda12a1627004b63046090ead053f8accf1b4691270ae09aa186e501"
+      },
+      {
+        "id": "457bd120a6d2f542",
+        "artist": "midwestnerd",
+        "page": "https://www.flickr.com/photos/20553990@N06/8661132062",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "457bd120a6d2f542_m01gkx__57807636.png",
+            "label": "swimwear",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "381c34107850181014df845213c4a7b1dcd2d8f1cc5b7c6304a815b456f5f25b"
+          },
+          {
+            "mask": "457bd120a6d2f542_m01gkx__0a29a89f.png",
+            "label": "swimwear",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "129cdcfbc1d261b9f22fd5a1fd71d4681c0fdf345eb2415f194cc41fdc1c6527"
+          },
+          {
+            "mask": "457bd120a6d2f542_m03bt1vf_9cc9948e.png",
+            "label": "woman",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "5d0755d0455c781a63a1627af11d01f9f1c34352cd1479ac365bda6cb8a8bfd7"
+          },
+          {
+            "mask": "457bd120a6d2f542_m01bfm9_98562e97.png",
+            "label": "shorts",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "6b1a603dff7fe1d67d82e2320f9970dc81499a89a234d6450a7a9eb8f2043865"
+          }
+        ],
+        "sha256": "d5e5ddf6d3b310b2903b2d19dddc6bf64baf85408496892148b7751f23f90ac2"
+      },
+      {
+        "id": "4097eda463e6631c",
+        "artist": "Laughlin Elkind",
+        "page": "https://www.flickr.com/photos/wurzle/1817759",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "4097eda463e6631c_m01599_b34176ab.png",
+            "label": "beer",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "f3caea6b06392a31fe1a729fafde0469f2be1df6a47448abbedd55956fce15d8"
+          },
+          {
+            "mask": "4097eda463e6631c_m039xj__cce4e0ba.png",
+            "label": "human ear",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "5f82773c7077e1da38b101c6c2385c64da2306f937e2052157514ed7c92b4481"
+          },
+          {
+            "mask": "4097eda463e6631c_m05r5c_37456914.png",
+            "label": "piano",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "44243fc29c7dc2e286c938be50766362cdd8cd2aaa894054fbc0c7e21452c027"
+          },
+          {
+            "mask": "4097eda463e6631c_m0271t_cb038303.png",
+            "label": "drink",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "ee0562bd0c91e0b46972c7d62d67a1777aaa3718ef394829c886916a8430dc61"
+          }
+        ],
+        "sha256": "b67ad300412b149b02b75f13fffd8bd64013177b73be1b4935df565464845fa7"
+      },
+      {
+        "id": "4f7930bdc1214e9e",
+        "artist": "Pamela V White",
+        "page": "https://www.flickr.com/photos/pamelav/2429158183",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "4f7930bdc1214e9e_m03bt1vf_86b9e200.png",
+            "label": "woman",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "bd825ead51ceefeb7df75540040e8c168de7ae0e3ad844dcabc0c80fd954929f"
+          },
+          {
+            "mask": "4f7930bdc1214e9e_m01xyhv_d37902fb.png",
+            "label": "suit",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "8ded2c2b073ee33186748a22440fbeefeb7260cd458f42e663543158ff58253a"
+          },
+          {
+            "mask": "4f7930bdc1214e9e_m03bt1vf_d915ce27.png",
+            "label": "woman",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "3219f7f8a150ee4508732d13e03210a9c291575fdb26c71fae48a74fdb555e50"
+          },
+          {
+            "mask": "4f7930bdc1214e9e_m01d40f_9d953c1b.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "bd2352b8a21a5abbd98fea354d79ec3916d607cfdba86e3f5073dc929676a108"
+          }
+        ],
+        "sha256": "7b67120b498171c5a6ce229cec5c20c7eb058d3d1cac36779d52e0a5944c9955"
+      }
+    ],
+    "holdout": [
+      {
+        "id": "ceb70e14842006be",
+        "artist": "Nimbuzz",
+        "page": "https://www.flickr.com/photos/nimbuzz/3833917376",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "ceb70e14842006be_m03m3pdh_f432cda0.png",
+            "label": "sofa bed",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "b1b92dc57a3f709857de30b4f2f158732163ded0e06d7124e6ed464e50f0dbcd"
+          },
+          {
+            "mask": "ceb70e14842006be_m02crq1_31936b51.png",
+            "label": "couch",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "51a8da3aca79e3f6ab828e2ab00996a0f61a3aa78461cefc87536b5417d927e2"
+          },
+          {
+            "mask": "ceb70e14842006be_m0fm3zh_1f1ac59e.png",
+            "label": "flowerpot",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "61cc46e08c3d813553496e385c47777b64abb1f666e8d0c50194e8d559766dce"
+          },
+          {
+            "mask": "ceb70e14842006be_m0fm3zh_2c034440.png",
+            "label": "flowerpot",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "fc31361375c97c55af9a3930a2fa04e13a05fadcda34b15f05cf18368b9fa4da"
+          },
+          {
+            "mask": "ceb70e14842006be_m02crq1_2533dc65.png",
+            "label": "couch",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "9d59e25c55e380b4c8ab7700d1bfeab0bb355a46670cef3badba5828272c7a40"
+          },
+          {
+            "mask": "ceb70e14842006be_m0fm3zh_852c605f.png",
+            "label": "flowerpot",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "507a0455f1ce459e5eb147cf1cb0c867a79b0d2df218a49a975ff367ff137538"
+          }
+        ],
+        "sha256": "04d6699369398425abfe10d81f69c308204a3ab39079973c06aff91b9ce72327"
+      },
+      {
+        "id": "c76fd1f8905308f5",
+        "artist": "Misserion",
+        "page": "https://www.flickr.com/photos/misserion/3469462979",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c76fd1f8905308f5_m03bt1vf_bf0afe63.png",
+            "label": "woman",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "1f7094cfd05f94f6e6a8515a7b0ecdbe685f6cfca8e82bd9f429d371c0244a8c"
+          },
+          {
+            "mask": "c76fd1f8905308f5_m02p3w7d_62337253.png",
+            "label": "roller skates",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "8cf4eb67c85e4084a1210db59b87a6c476ccde97d33080b686d0e939d792fd18"
+          },
+          {
+            "mask": "c76fd1f8905308f5_m04yx4_5b96369f.png",
+            "label": "man",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "64c51d0a65a41af0e379fada97f703186682cc13b80000a6181ca9a5cb4ff303"
+          },
+          {
+            "mask": "c76fd1f8905308f5_m02p3w7d_aea56d9b.png",
+            "label": "roller skates",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "048e6aff7e08a5987b427747fa48602a67f81e57dcabb5d94bf8e6a96d16adfa"
+          },
+          {
+            "mask": "c76fd1f8905308f5_m02p3w7d_1deabea5.png",
+            "label": "roller skates",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "dafc586f2ffbd2f2810fcee309c48fa21a8f048f603298f233f5351a0fac9d2c"
+          }
+        ],
+        "sha256": "5e77404f2fe6e51dcc0efe0c61c6a08e2e6dbbb8e4a6f807f78f24041d953aeb"
+      },
+      {
+        "id": "b29c5fb9bf8b4cf7",
+        "artist": "Maegan Tintari",
+        "page": "https://www.flickr.com/photos/lovemaegan/4672119951",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02fq_6_2953d9ec.png",
+            "label": "fedora",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "3616604d71f3714d7c1d9ae286737953c1221cf9fb2a58234dd972f5f5903ecf"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02jfl0_34d8cac2.png",
+            "label": "sombrero",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "602f1014212b692f0eb7f14b0ee58530fd01a27bfb193b962725fb70e9faca40"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m01d40f_a6a307a3.png",
+            "label": "dress",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "87d99a8469be43629da9c27155123389666b1ea54e72d9e36dc073b1cce975de"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02jfl0_f10c7f72.png",
+            "label": "sombrero",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4b98a94120c3ef8f3faa86501c9e99258bd81bd7e7ed00569435170fcbf390c3"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02fq_6_54058ba0.png",
+            "label": "fedora",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "7ba1773d2264e35564bdfef1a2081f3e965a378659eee46037c03bd883770d56"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02wbtzl_335fb3ff.png",
+            "label": "sun hat",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "5dc14cd797c3957b3f105c9d60fe6ca9c676d541f67d9773ca2115fbb127fffc"
+          },
+          {
+            "mask": "b29c5fb9bf8b4cf7_m02wbtzl_f8c74559.png",
+            "label": "sun hat",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "582a561e0ef5c86e1c7413220203614ef0c35a3aac381e86efa5a95cda75547e"
+          }
+        ],
+        "sha256": "e06ab58a07115e98450ddcf1a59d316329bfca7c32422fd5f4f073aacdb18d71"
+      },
+      {
+        "id": "bc857cdddd5c152e",
+        "artist": "christopdesoto",
+        "page": "https://www.flickr.com/photos/christopdesoto/2230319224",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "bc857cdddd5c152e_m02gzp_4fb13fd3.png",
+            "label": "dagger",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "9926d9260940c86b1fcf751b1cd1c1d32b00561129525e7629fee002788c0d0c"
+          },
+          {
+            "mask": "bc857cdddd5c152e_m04ctx_1ee02d09.png",
+            "label": "knife",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "950aa11abd8b480038861e8d449fa0e2ce85bf6a5375099d750d1cf5887517dd"
+          },
+          {
+            "mask": "bc857cdddd5c152e_m058qzx_6f2d1ca2.png",
+            "label": "kitchen knife",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4c4603aef881d411420f7efe132deb96aef5a1f03dab97997a6e8cb259039510"
+          },
+          {
+            "mask": "bc857cdddd5c152e_m0242l_bd0b6307.png",
+            "label": "coin",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "29125e72195901aaf5dfb281f7d4ee54e2425b1c26d0bd00b9d267f68b4a9394"
+          },
+          {
+            "mask": "bc857cdddd5c152e_m0242l_02b16e88.png",
+            "label": "coin",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "54460e78215a48314db9af66eb568cd3bbc254680b4f2a0b4c2b9b09b8a0ac43"
+          }
+        ],
+        "sha256": "5686a1e6006b9e2376dce235196b58326e7b465711c1b75e2d5803e946620bdf"
+      },
+      {
+        "id": "b71767040f3f2952",
+        "artist": "Prefeitura Municipal Itanhaém",
+        "page": "https://www.flickr.com/photos/governomunicipaldeitanhaem/7083869499",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b71767040f3f2952_m0283dt1_2f33abe6.png",
+            "label": "human mouth",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "5ed276526950c550736f18eb6bd1c1c24bda79ce322921fb3e7348a2906908ac"
+          },
+          {
+            "mask": "b71767040f3f2952_m01d40f_3429a7d5.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "cb733c0a79c707b52e812a956239872361bc24130dd798de77118c2fff85bb91"
+          },
+          {
+            "mask": "b71767040f3f2952_m09j2d_640aaf01.png",
+            "label": "clothing",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "a7325dbcda25e966cf2096a991d9859fe031358a2ec571c5f7155eb040da8b74"
+          },
+          {
+            "mask": "b71767040f3f2952_m01d40f_a4251331.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "e30c2cc7aba944818c9b19ffb80c2d4fa045d810805b994a2d42f3b79ee291c3"
+          },
+          {
+            "mask": "b71767040f3f2952_m03bt1vf_aae39dcb.png",
+            "label": "woman",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "7f496e5fb642973a6fd6d94b310360c2d740553586960c216821f0b200e398ae"
+          }
+        ],
+        "sha256": "3d08ddfa591ce0adfc24dc2c8e2cef222008c58685fb3902c6bbce3dd6f65586"
+      },
+      {
+        "id": "b0675e458b303b40",
+        "artist": "Reynosa Blogs",
+        "page": "https://www.flickr.com/photos/bloggers/18070506304",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b0675e458b303b40_m02vqfm_0d5a68a0.png",
+            "label": "coffee",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4a53ab31bd535ee9907ef5ceedd44b971daa8dd737474a9a4d10db2c0142888c"
+          },
+          {
+            "mask": "b0675e458b303b40_m07clx_5ceb9712.png",
+            "label": "tea",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "b2e7ce934cd3dc13b64e5a13d8e7b205fcf6f2aaf6f68e888bfb7c1aa9b743e2"
+          },
+          {
+            "mask": "b0675e458b303b40_m02p5f1q_1eeed67f.png",
+            "label": "coffee cup",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "f852b45dc2eb3bcbf6d44d2c1e972e4737c5b1873ed0fe2915c0213f713d0aa9"
+          },
+          {
+            "mask": "b0675e458b303b40_m03q5c7_d9d37338.png",
+            "label": "saucer",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "d6beb9d70c8043c05de85e6a12c53413c68139af1a76a051d6806b54647feec2"
+          }
+        ],
+        "sha256": "273afdd7f5c9207310e9c76dd46db79ad83be614644f23c84470bf6b0aa8d6c3"
+      },
+      {
+        "id": "c7b1e6f7c38fa1a0",
+        "artist": "iwona_kellie",
+        "page": "https://www.flickr.com/photos/iwona_kellie/4813993233",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c7b1e6f7c38fa1a0_m07r04_bfc100df.png",
+            "label": "truck",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "9b8cc2abc36c1150d02742b5fb4cf1c285766a855fb3ae365ce525bfe5a6e828"
+          },
+          {
+            "mask": "c7b1e6f7c38fa1a0_m015qff_545b771b.png",
+            "label": "traffic light",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "dc6cbfa761a01a476889aad137aeff442e690882fdcd6058beca7f154e1f00ed"
+          },
+          {
+            "mask": "c7b1e6f7c38fa1a0_m01mqdt_e11ea2ef.png",
+            "label": "traffic sign",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "23ca42743815b57389619a1a5cb9854361d5088e6ae4fa24445906243814def1"
+          },
+          {
+            "mask": "c7b1e6f7c38fa1a0_m01mqdt_a3a584a5.png",
+            "label": "traffic sign",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "93c1a08b36f864bc1508e35cdd8ec17ec1bd3cac2dee4a4d2bb087d8946bbeef"
+          },
+          {
+            "mask": "c7b1e6f7c38fa1a0_m015qff_763ce782.png",
+            "label": "traffic light",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "7bc697e3873b0368df94291a33947cb0ef56ec40f728a0c2c41337904b897b51"
+          },
+          {
+            "mask": "c7b1e6f7c38fa1a0_m015qff_ff671c1d.png",
+            "label": "traffic light",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "7e793017e792c1c3bc4a7220491724d9e133bc6c0f621747fbdd665d82749c4f"
+          }
+        ],
+        "sha256": "a8891e9060fe5db00956bf8e6669eeb1bdaf2e3a4f43594db335436c906e7c3c"
+      },
+      {
+        "id": "bc6b86f27e8186c2",
+        "artist": "Alex Erde",
+        "page": "https://www.flickr.com/photos/alexerde/9658249259",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "bc6b86f27e8186c2_m01rkbr_a9de2057.png",
+            "label": "tie",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "132a0a97ee0e41475cb4cf4753fabb3b97d049f06d2f48aaca903c025989dc37"
+          },
+          {
+            "mask": "bc6b86f27e8186c2_m02wbtzl_c43f4407.png",
+            "label": "sun hat",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "456a9043029e28d155326b2cd093d491afc26f5d4a521f2f17d02ec13fb137ef"
+          },
+          {
+            "mask": "bc6b86f27e8186c2_m01n4qj_9a88401f.png",
+            "label": "shirt",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "72b154c0577570857481625c8fb90c68fa6a654e20ff429cbcd77c9a256cbe83"
+          },
+          {
+            "mask": "bc6b86f27e8186c2_m025rp___d0fa95db.png",
+            "label": "cowboy hat",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "74764ee19fa340ebe64ea55f4c51dd268a2a5200735f3d3b57026d51bce1a436"
+          },
+          {
+            "mask": "bc6b86f27e8186c2_m01xyhv_f8138ee0.png",
+            "label": "suit",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "7c176ea1b4c39c52ca465679e46a6a8fc5ac6f798cb243065126a7965a5b0a3e"
+          },
+          {
+            "mask": "bc6b86f27e8186c2_m02fq_6_09c54913.png",
+            "label": "fedora",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "16ba4abd861e0a3c026b6d94e944c63260b12ccb6e428bd7c190d632a6eeaa1c"
+          }
+        ],
+        "sha256": "13f29f4db96d5eae7fb86d5a825e9532cddb61dd7fddde3381a2ca6d89c3b45e"
+      },
+      {
+        "id": "b1c485d8b49064b8",
+        "artist": "Pen Waggener",
+        "page": "https://www.flickr.com/photos/epw/6876776585",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b1c485d8b49064b8_m024g6_09f9fb5b.png",
+            "label": "cocktail",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "42d00d3823933076b85f2760413f419aa2ff209975daaf20e8caef5ca8705f92"
+          },
+          {
+            "mask": "b1c485d8b49064b8_m01z1kdw_bd68ac83.png",
+            "label": "juice",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "0dbbfdfd090742ac12c600581bb529329a4931d16b307eeb5e1d122e2c79ed77"
+          },
+          {
+            "mask": "b1c485d8b49064b8_m09k_b_f751901b.png",
+            "label": "lemon",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "0ddd482138fdf6781a754330e631b5c619db42050ebbf9d118ca91e66a1ebb7b"
+          },
+          {
+            "mask": "b1c485d8b49064b8_m0hqkz_fd487974.png",
+            "label": "grapefruit",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "3ffa6a52f51f0696eeebfc691699b477e1625f3478707cd7541e4bb49188d8b0"
+          },
+          {
+            "mask": "b1c485d8b49064b8_m01_5g_4b51d523.png",
+            "label": "chopsticks",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "7e4b8ea7c748b7a5d85b4d5c46b3132d3dbe6dd6d928d7934409690ba6505150"
+          }
+        ],
+        "sha256": "dd6ac354bcd2cac0b8f454726ee2d110f47e684526270c385df7bc2eb699634b"
+      },
+      {
+        "id": "ce05c78f65ee8ade",
+        "artist": "Mats Lindh",
+        "page": "https://www.flickr.com/photos/fiskfisk/3769206829",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "ce05c78f65ee8ade_m0c29q_ceed3a92.png",
+            "label": "leopard",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "ba8318054e0cc81cb73e257b92d16277be872473290c07a706aa94c388c1c4d2"
+          },
+          {
+            "mask": "ce05c78f65ee8ade_m07dm6_01998bdb.png",
+            "label": "tiger",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "dea011b3cb40d81902ea0597571bb5271c983ebe8e62e3ec691f473229631bff"
+          },
+          {
+            "mask": "ce05c78f65ee8ade_m0cd4d_97c1d3c2.png",
+            "label": "cheetah",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "b627e4f2050fac149c14e0235da09c60c73985f31d257f98322a83045952ccd2"
+          },
+          {
+            "mask": "ce05c78f65ee8ade_m0449p_b507c218.png",
+            "label": "jaguar (animal)",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "a2ac658e7cedebbd972cc9d75b4472202032622d81258036de4ceffb7b0e7016"
+          }
+        ],
+        "sha256": "233e563ecac66b545c8f266d1944a4b98b7054b2a58bb4434d9f513092590f0b"
+      },
+      {
+        "id": "ba203a90803733a4",
+        "artist": "Verity Cridland",
+        "page": "https://www.flickr.com/photos/58789412@N00/5765173293",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "ba203a90803733a4_m02s195_002f5274.png",
+            "label": "vase",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "d978fac51e3b019d855867218cdd21a5b2c7ec4684a014554440fb66f0618b39"
+          },
+          {
+            "mask": "ba203a90803733a4_m08hvt4_6089ee0c.png",
+            "label": "jug",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "ba6ef3d98f5638576526febd1fb50d92d03729d51374cdb1455cf55a529783d3"
+          },
+          {
+            "mask": "ba203a90803733a4_m02s195_611cc2e0.png",
+            "label": "vase",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "02c5929c5247b60983ebcd1f592e777b39420905c3ca139e2489db65ee89e966"
+          },
+          {
+            "mask": "ba203a90803733a4_m02s195_77bb18ed.png",
+            "label": "vase",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "28dda51f91f09c75171512abd2fc7c92e4bb224031d85d54de6f4f1675b6e194"
+          },
+          {
+            "mask": "ba203a90803733a4_m02s195_14b50fbe.png",
+            "label": "vase",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "2e9b4bc7bec082f5679e1c6fdc6bd15c0938fc01e6e543e5225ea0bcbc9c3a6f"
+          },
+          {
+            "mask": "ba203a90803733a4_m01fh4r_41917d73.png",
+            "label": "teapot",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "62cc9bb9f44d2cbec4352e25449fc890783113da094dd28054490bbe976bf033"
+          },
+          {
+            "mask": "ba203a90803733a4_m03s_tn_cbf4c363.png",
+            "label": "kettle",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "22abcc8c0d4ed3e902cbf9e7db4af373d5a367c1cb1a6f95c5a6524252ac4d49"
+          }
+        ],
+        "sha256": "5fb76ec0d0d61d5cf05dd7427381533b20191943b680948a9960c40aca67d0fe"
+      },
+      {
+        "id": "ccbbb3175f571466",
+        "artist": "Larra Jungle Princess",
+        "page": "https://www.flickr.com/photos/larra505/4560356078",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "ccbbb3175f571466_m099ssp_3b99abfc.png",
+            "label": "platter",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "7a1728a0cc0bf1678485efa0263d4389d1cd05ccc8405ff1d3fe9c2fad7b6a5d"
+          },
+          {
+            "mask": "ccbbb3175f571466_m01599_beb6a741.png",
+            "label": "beer",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "a1b0f0c103e064b40df8663301cd20038d887ca2f1d9eecdf9f288fc464414c0"
+          },
+          {
+            "mask": "ccbbb3175f571466_m09j2d_485ae7ec.png",
+            "label": "clothing",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "52de8b1e5d5228ac7c8ddca69d6723883906bc066352b94a137306aa3fb44d94"
+          },
+          {
+            "mask": "ccbbb3175f571466_m04dr76w_33c62755.png",
+            "label": "bottle",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "60865e452c093aa3dbecf513ecb842ebe553216546115d5e93331250b28d390d"
+          },
+          {
+            "mask": "ccbbb3175f571466_m081qc_24ed47f7.png",
+            "label": "wine",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "e24b0ed43c410d1ba1ff3d1571e27fc398f4de19d42d6c7c9bc36907f786f376"
+          },
+          {
+            "mask": "ccbbb3175f571466_m01599_5289b7fa.png",
+            "label": "beer",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "207dbe12bd9ee6e2c38e37a415e60b7de135c8894c8a4487b5763b7a80197016"
+          },
+          {
+            "mask": "ccbbb3175f571466_m04dr76w_89395aa4.png",
+            "label": "bottle",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "6b9e2d186c1de76238a4ff64c38ef321406044758e4e4ac71213751a529c6195"
+          },
+          {
+            "mask": "ccbbb3175f571466_m01599_ff002dc2.png",
+            "label": "beer",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "a1cd627bc7122572644c21506048f1247173b3a10861a36ee4a5fec1161836a5"
+          },
+          {
+            "mask": "ccbbb3175f571466_m099ssp_cdfecaf5.png",
+            "label": "platter",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "578e330cb57b0a0b35033dacc2375f2d046c5f3a364b8ec6b2e5a336cd821577"
+          },
+          {
+            "mask": "ccbbb3175f571466_m081qc_ec79abe3.png",
+            "label": "wine",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "8b3644c98c3440ac4824c530daf488a382b8fd69375c352a69685bc6fda33b75"
+          },
+          {
+            "mask": "ccbbb3175f571466_m0271t_5b474f46.png",
+            "label": "drink",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "8b53d11f16d30a40a1a1409c1389ceecdc765ef92024e790546b041f37096a78"
+          }
+        ],
+        "sha256": "abff6a2a36c6bde7506704e05b4e5340d4a53a9acf796a23a3f8c35442a9b316"
+      },
+      {
+        "id": "c0cb67b6269381ec",
+        "artist": "Tom Booth",
+        "page": "https://www.flickr.com/photos/tombooth/405494598",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c0cb67b6269381ec_m02l8p9_e6812329.png",
+            "label": "harbor seal",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "b792e88a99ba66eae33c3405b5672b476d98da665e0e1e6d4fa06f36c23081a3"
+          },
+          {
+            "mask": "c0cb67b6269381ec_m0gd36_aec287b7.png",
+            "label": "sea lion",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "0e0bdfd7534fe004509f069ae778f31435b164859fa4f33d6e6af73c0de891eb"
+          },
+          {
+            "mask": "c0cb67b6269381ec_m01lrl_cf945631.png",
+            "label": "carnivore",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "d2f5a8802331bde895101b38d9eb76e16e29e2890a6179f9281491c81bb51864"
+          },
+          {
+            "mask": "c0cb67b6269381ec_m0gd36_084a30d9.png",
+            "label": "sea lion",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "db0b32d3679e8d8abcd0759df7f9ab5b1511006901b0b0f76239aba11f9bc605"
+          },
+          {
+            "mask": "c0cb67b6269381ec_m02l8p9_1a3259e9.png",
+            "label": "harbor seal",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "fb4a79b867c435b72a87f3d10fa1c75151b8287fc764882bee491ca478b071e7"
+          },
+          {
+            "mask": "c0cb67b6269381ec_m01lrl_c508bdad.png",
+            "label": "carnivore",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "c5c578dd8326f00f7a1c1e4ebab35fa010f35405b1e047ec873c6e07c5abd2eb"
+          }
+        ],
+        "sha256": "47559d8cc25dacec6940c62e145d071b8b2daaefeacf86e6d8c133152f133523"
+      },
+      {
+        "id": "cc258d5fd4cde121",
+        "artist": "IamKhatu",
+        "page": "https://www.flickr.com/photos/58962843@N02/15238586779/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "cc258d5fd4cde121_m01cmb2_024d2b4d.png",
+            "label": "miniskirt",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "df16f6db7a76ea29c6fe76c0da60ad1b0dd3a052d3a1040215ccea15a876ee14"
+          },
+          {
+            "mask": "cc258d5fd4cde121_m05r655_32ed7711.png",
+            "label": "girl",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "54a56fb4ec0849b58b5c5951ae2a6112c6223c10ecc81c9d58e5b7a831fc840b"
+          },
+          {
+            "mask": "cc258d5fd4cde121_m01d40f_1780177b.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "5a630e3f19f0ca33086ab71aef6a13856ba9e906d15a2390a4b654bd04359a97"
+          },
+          {
+            "mask": "cc258d5fd4cde121_m080hkjn_f5930453.png",
+            "label": "handbag",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "61f277de07aa2acc66fc55c2658d915c503e7a3234c1ba15c86c7d4e648a275e"
+          }
+        ],
+        "sha256": "64be969079bc8665b9a244f8b5a5cc6c138e42148082819fd9cd0d0d7644d630"
+      },
+      {
+        "id": "bb33d5c21c4fec1b",
+        "artist": "Phalinn Ooi",
+        "page": "https://www.flickr.com/photos/phalinn/451543103",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "bb33d5c21c4fec1b_m01bfm9_78033b54.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "c6995c23055dd002f6322a772fcd3ac0d788abd2d267e1dec371f6b969238d51"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m07mhn_06a2ab32.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "d99a8d0b485998abf8ffc5849a6d2338f9f40f38534de2564004288cd98a713c"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m01bl7v_2c9fa18c.png",
+            "label": "boy",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "53a74baa81319f6ce2c48a7e0b114941c990d6dd0ea806a148a6da3b5c4ac17c"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m0fly7_e68c63ff.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "41d0e6621ae507f52797c02a290364d1b922e80535b3a6592f8677a21b1cd1e4"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m01bfm9_5b6f499d.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "002b74817e54cd5c80a16ea7de89791a0ea653b0fea7fdce60ab0b10817811aa"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m07mhn_463bb9de.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "0cca1b72cead371f582827663c7decabde6bc8903a7167ba258dd1ac89dc79f3"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m01bfm9_e4b5d309.png",
+            "label": "shorts",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "0605e43efca33554e0696806d6103d9bb9fb4ef7a74436ca4e8c3685e066e005"
+          },
+          {
+            "mask": "bb33d5c21c4fec1b_m07mhn_630c902f.png",
+            "label": "trousers",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "675e7d9d94d9970a43664fb593b347ebd6c47a466ab51bfc017f77b7dd15191e"
+          }
+        ],
+        "sha256": "1815ace75788f0f7fb5e6b13f802ff4437f8b4f92cbfaebcef4f93ba744042ab"
+      },
+      {
+        "id": "ca20cec07ba3a1b7",
+        "artist": "jean-louis Zimmermann",
+        "page": "https://www.flickr.com/photos/jeanlouis_zimmermann/15225461216",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_605114de.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "e67b3abadbe21982ba54187038bdd9e22e915876a111da81e7bd14c458ce59e9"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_155441a3.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "9a4971189f4a757730a2a9cf4ad64e2e616a3ff54fd6e0cd3f1ca7e36458f625"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_0f84a33c.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "af4e00d4c162a64a10e20f44edbb39ee68668b915d69515a90d3fe3dee97f70c"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_4cc4d3c3.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "8b7d8528d05e9e929aca0b33d3649c44eb3e8ddca5419f7718db277bc1e2a713"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m07j87_e67c3a25.png",
+            "label": "tomato",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "88a4ed7c5c94903a238df83571a65c3d78b8974303c3ffa3a87e3578184719df"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m07j87_0aefd162.png",
+            "label": "tomato",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "5bf3a628ca10b986f0c45a438a658a91a0efb1b9df7d6af4b97e0bcda2f5dbc7"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_de31b3b9.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "73586e0cdfb8d701e9c1dec77767f5317d7806963614085c6463c954bf0eadb3"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m07j87_d3ca0dee.png",
+            "label": "tomato",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "0fdebcbe6955223fa4b6ad24d2c47f0ff7770c3b6107698e4bb9d6a5ce8866ef"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_fcdd86b5.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "140066c6d3767ef2ddad00d0128722ea3b2ec03526ad845d3f7b48c1adc8f16d"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_94deca0b.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "17f37fe1f557b49ccd53d28b065fdc0c0b33298fa98f8b0922951f3d8b260c90"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_02922df7.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "a9aa3d9ab1267f4e79852d5a8a1a64821be42f0f6e4fa6d335b8261a88080c0f"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_5794e703.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "b50093447bffa5e0bc7f12ef2a9b3bbdc6cb582a1c9608b6482c9217190064aa"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m0271t_020ed46a.png",
+            "label": "drink",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "046311d163bd78b69eb3a54d8ff53d64c0ba9ee69cd4873f7b74ea5e7ab5cd1d"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_d4f2dac8.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "3e748373b715d08cd722ae88eeb577ed84a94bfbac895977334ef9b05eb6f097"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m07j87_f89d0fef.png",
+            "label": "tomato",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "cd7cc248f67b07c2f1c108629407aa2e4939ea412b9a5fe0f16df80603713c31"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m0271t_61e047b0.png",
+            "label": "drink",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "03fdb5b636eed1e289e451d6f3aeea25dcbfa64274e6bb973a92b5a4b7f7f4e4"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m07j87_58f47023.png",
+            "label": "tomato",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "76788c42e9449865237210b315309957528917deca5afd7e5224b910c16dc229"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_b107bf79.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "84ad6ad1d6ec63ed3e7940f05a1726b75458e126c379524cc8f25cc71a143a0a"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_17a8e11e.png",
+            "label": "cheese",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "66791a69755c74ded1ec2bf19919ad58c3dd3b3bc66f95d1e2cf8c86cef10b39"
+          },
+          {
+            "mask": "ca20cec07ba3a1b7_m01nkt_1719d90f.png",
+            "label": "cheese",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "27ad7b123c8e44050d639ad134ffbfc7c10bf92cbaae028d5720aa3de2b25a26"
+          }
+        ],
+        "sha256": "7bcb3c4bb78d8219250b194f01383b7825c6c731578aed4e3ab0aa99026dde8d"
+      },
+      {
+        "id": "c959b01ccc0bc2df",
+        "artist": "James Brooks",
+        "page": "https://www.flickr.com/photos/jkbrooks85/14300960807",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c959b01ccc0bc2df_m09j2d_5c0b6d51.png",
+            "label": "clothing",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "0324285d74a3b42c34232b7247432f881999238843503073656b005825087466"
+          },
+          {
+            "mask": "c959b01ccc0bc2df_m0174n1_20a59f42.png",
+            "label": "glove",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "52354c5a36c5110882947f61b3b3478c1eb382276847b60663f90e310616de2c"
+          },
+          {
+            "mask": "c959b01ccc0bc2df_m04yx4_993cc871.png",
+            "label": "man",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "0b312aaf96fbf635542adefad5d1092a2cd8308a870e872eac5b1384e7e773aa"
+          },
+          {
+            "mask": "c959b01ccc0bc2df_m0174n1_c65bbba8.png",
+            "label": "glove",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "dd4f82c39911a828fedf28be4a1f1382633ffe1b469114df7357b7f8a89cf74f"
+          }
+        ],
+        "sha256": "987374ca8e89983c063849e76509a216970bb2494f042b07bc67690942a63db0"
+      },
+      {
+        "id": "cc1ba466237707a5",
+        "artist": "Samantha Marx",
+        "page": "https://www.flickr.com/photos/spam/3178971966",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "cc1ba466237707a5_m09j2d_6fb72b70.png",
+            "label": "clothing",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "03ff6c92352a315f2e3e253506720a7ef4a238fb5c590606d8bfa84cb7ac13af"
+          },
+          {
+            "mask": "cc1ba466237707a5_m0fly7_8ce863ed.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "f4d71e29bc87e94ce6af68e86ef8f1f3d0150ff8475effa0c0ffa2fcff35e557"
+          },
+          {
+            "mask": "cc1ba466237707a5_m0fly7_678c81e3.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "daa850166f64a2fe0052def4d855b59b2c179b35512ac80518377542e914ea24"
+          },
+          {
+            "mask": "cc1ba466237707a5_m0fly7_fc9ab224.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "9eb8d161c5dc926d10caafdb054c00a1d9d80b672f11be2a08534661f12ac2ac"
+          },
+          {
+            "mask": "cc1ba466237707a5_m05r655_8d1a5b15.png",
+            "label": "girl",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "491e4d3e76d23a14e339ef08a01e974f432e0a912fe1f1e965f05c9b67c94130"
+          },
+          {
+            "mask": "cc1ba466237707a5_m0fly7_580b2f29.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "ad6389e1ccf6e6b97bc9449241c7e26ddca76afb8980338ced3a87d546a20b1e"
+          },
+          {
+            "mask": "cc1ba466237707a5_m0fly7_8381d667.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "2265d88d1c6246e2b2ecdf8a23f642b17f24d6fc276a3a509a8b9d236b662cc4"
+          }
+        ],
+        "sha256": "dcb167f603dfcc8582ad2dbdd7c0def6c1a05efa666230830f0024e4209c53d8"
+      },
+      {
+        "id": "c86df043fd775a63",
+        "artist": "Christopher Adams",
+        "page": "https://www.flickr.com/photos/christopheradams/8706825294",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c86df043fd775a63_m02p3w7d_2d8e48e2.png",
+            "label": "roller skates",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "496ba3ae48a6aba06f9a29427776d9aaa7765e970b0863a3bb64738e5924f06e"
+          },
+          {
+            "mask": "c86df043fd775a63_m03bt1vf_b8d9d487.png",
+            "label": "woman",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "7556b32c2068323d588f7aacdae93804ab610f80a8c312fc7173e5fd73fdefd9"
+          },
+          {
+            "mask": "c86df043fd775a63_m0fly7_370b8664.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "d9ec7df72b481c26011bf333cee2f5d0fe80c4163f98a8f7e580826557efaef8"
+          },
+          {
+            "mask": "c86df043fd775a63_m0fly7_25e2c15c.png",
+            "label": "jeans",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "e9078e4317ffac9ecb22da511d2715a6bb42485f235fcf09115c1b294ab3cb74"
+          },
+          {
+            "mask": "c86df043fd775a63_m02p3w7d_227b4947.png",
+            "label": "roller skates",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "f49ab724fcf2c84f34d290b61e14d10b3fe2f98fa1f70c6ab51473e973775888"
+          }
+        ],
+        "sha256": "cf87c2a4479395db5f59d53a2c0651d40dd39b04248d399bf6db183fd373cb00"
+      },
+      {
+        "id": "b323df325fa99954",
+        "artist": "Melvin &quot;Buddy&quot; Baker",
+        "page": "https://www.flickr.com/photos/i_level_news/6688147149",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b323df325fa99954_m01d40f_417ea887.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "a35776783bffc4de3822c54ad472b7aa92c986c10de3dd72c08a6362a8b1b3a2"
+          },
+          {
+            "mask": "b323df325fa99954_m01d40f_3f6f6958.png",
+            "label": "dress",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "0e28ed8c6045dbb81c2699978e7ab7b62906bd4c9d1ca95623bd7f4dbd986af4"
+          },
+          {
+            "mask": "b323df325fa99954_m03bt1vf_979c1e04.png",
+            "label": "woman",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "88673f06449bb4784b4d620731a64d74ee414f8f8905de107f99e960ab56f649"
+          },
+          {
+            "mask": "b323df325fa99954_m01xyhv_69600e9d.png",
+            "label": "suit",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "939bb660a425e5f24d52fbec7c4a1fa6f01fa19939afecb9eb8e5aafe6d9027c"
+          }
+        ],
+        "sha256": "ae98dfce31bccc8e1170a53ef383422bfdeccc75141a6a3b1d9c8fc5e3e34ab9"
+      },
+      {
+        "id": "b3c8388ae3d75bfc",
+        "artist": "Richard Martin",
+        "page": "https://www.flickr.com/photos/bevrichardmartin/6958770672",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b3c8388ae3d75bfc_m0ch_cf_b9ae92ff.png",
+            "label": "fish",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "0c820469c929280257d3ab789546d3d5afdf6f1b4d7a0c322965f06fdda352dc"
+          },
+          {
+            "mask": "b3c8388ae3d75bfc_m02hj4_c53271ac.png",
+            "label": "dolphin",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4c2539c907c35cf14a4dda507e64ca3037ceccd64166fe27af150eb72ef7964d"
+          },
+          {
+            "mask": "b3c8388ae3d75bfc_m0by6g_74abdbce.png",
+            "label": "shark",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "35493097602a7ca8160f0979f142f2267b67ce2c86f26f57a15c62d3136be4c1"
+          },
+          {
+            "mask": "b3c8388ae3d75bfc_m02hj4_d8f2c8f4.png",
+            "label": "dolphin",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "00842d5e8bf281f9ce1291f7ec559e6d430b6000a8089fc9c4ccfc92c704cf9f"
+          }
+        ],
+        "sha256": "3daf449968dab62e45585fad81579ff5bbdebf9e41ab89b70a01a15e01258002"
+      },
+      {
+        "id": "c60a96ee90b09b88",
+        "artist": "Steven Vance",
+        "page": "https://www.flickr.com/photos/jamesbondsv/14294500534/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "c60a96ee90b09b88_m083wq_b5126af7.png",
+            "label": "wheel",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "089c9535d1f4adfdf5c6e6b6bc230e3a01fb1afdc8c1be50f1167a6e5c3ad0f7"
+          },
+          {
+            "mask": "c60a96ee90b09b88_m01bqk0_38529e5b.png",
+            "label": "bicycle wheel",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "7b224586c7322a12398bc50c83d96bdfd07425de0e0713e66f09842a8551fd2f"
+          },
+          {
+            "mask": "c60a96ee90b09b88_m0fly7_96f567d7.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "3c4e4696fd214ebbda401702028580b1203d354fbd64df35c2760c97e4195841"
+          },
+          {
+            "mask": "c60a96ee90b09b88_m0fly7_4bec07e5.png",
+            "label": "jeans",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "bf1a9a285fb1b446c3633661c2099acf2e3e83e547418adb8b87515b0d6bc6ba"
+          },
+          {
+            "mask": "c60a96ee90b09b88_m01bqk0_a5e33823.png",
+            "label": "bicycle wheel",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "7184c5328f4566992d06c9844385f3efa08c056af81f069877d9da09e77eca94"
+          }
+        ],
+        "sha256": "738c955d7143a118c601fd1bee57164ee9bcd7fcc559abfbbd222898700f36cc"
+      },
+      {
+        "id": "b4dcf1d01b41a4e0",
+        "artist": "Sean Ellis",
+        "page": "https://www.flickr.com/photos/s_w_ellis/3121449268",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b4dcf1d01b41a4e0_m07clx_f0fe5568.png",
+            "label": "tea",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "20ac4c0b12c73f46ac4b11ad33ee8c160b4907051f4c1008e77b56b95e989cbd"
+          },
+          {
+            "mask": "b4dcf1d01b41a4e0_m02vqfm_6bc121ad.png",
+            "label": "coffee",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "9a950c5afc0ee0a5e582064aa82f3cff19f63286871cff9d9c4c8c2d836f5bf5"
+          },
+          {
+            "mask": "b4dcf1d01b41a4e0_m03q5c7_9ff03997.png",
+            "label": "saucer",
+            "occluded": true,
+            "truncated": false,
+            "sha256": "73b517b7d37b8868008e5b56446c7fa40fc0da5219b8e47859cbbdb78765b6ca"
+          },
+          {
+            "mask": "b4dcf1d01b41a4e0_m02p5f1q_f5942158.png",
+            "label": "coffee cup",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "4a059813b4e5e6d680ed0a422e0e5ca25002ca97048965b2d2380fe82f8c3f4d"
+          }
+        ],
+        "sha256": "dc193cd30fd0ff399e8289d44ed21573095983bf9d619401a1385f8441294ada"
+      },
+      {
+        "id": "b0d7f0c560bff574",
+        "artist": "Martin Bowling",
+        "page": "https://www.flickr.com/photos/martinbowling/5414387165",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "targets": [
+          {
+            "mask": "b0d7f0c560bff574_m081qc_ec72c782.png",
+            "label": "wine",
+            "occluded": false,
+            "truncated": false,
+            "sha256": "b5d0bfe6550d10b0f99e654a51f521f2da0907d51980562c4084c193370ac711"
+          },
+          {
+            "mask": "b0d7f0c560bff574_m01599_fe8355f2.png",
+            "label": "beer",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "153a2ede566ce88d44ca2fa42d601a8cc234df2813e8e1e2d6de5c0efbd75028"
+          },
+          {
+            "mask": "b0d7f0c560bff574_m04dr76w_3a78e06c.png",
+            "label": "bottle",
+            "occluded": true,
+            "truncated": true,
+            "sha256": "d39f93a9b3c2e738c4a99e344d39c347b97a84427958108d40b25686a9b866a3"
+          },
+          {
+            "mask": "b0d7f0c560bff574_m04dr76w_b72fe7e9.png",
+            "label": "bottle",
+            "occluded": false,
+            "truncated": true,
+            "sha256": "82eb7cef3603576dfa9dd28770ef2dbbe0403f19c392cadbc3914825ad4a54fe"
+          }
+        ],
+        "sha256": "b788d0dad709b298b9fcca77f9f8958052b1263962efb5944b815a9b2a59d25d"
+      }
+    ]
+  }
+}

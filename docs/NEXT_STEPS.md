@@ -1,4 +1,10 @@
-# Validation and next steps
+# Next steps
+
+## December 9, 2026 — on-device learner reliability
+
+- **Done:** repeated confirmations are stored as passed tests rather than examples; calibration counts independent things, not photos; recognition asks whether a whole category agrees; "something else" allows for related kinds. Results and limits: docs/ON_DEVICE.md.
+- **Open:** fine-grained and overlapping labels in cluttered scenes (23 of 145 holdout objects named wrongly); a physical-iPhone camera session; importing an exported phone log into the Mac learner.
+
 
 Snapshot prepared November 12, 2026.
 

@@ -48,6 +48,8 @@ With pose and depth, each segmented region gets a world-space `extent` (trimmed 
 
 `POST /api/sessions/{id}/question/refine` re-segments the current question on its frozen frame: add include/exclude `points`, step `granularity` `smaller`/`larger` through SAM's options, or `reset` to the original proposal. The question keeps its id, and a `preview` image shows the outline being taught.
 
+The guided web card uses `POST /api/v2/questions/{id}/refine` with `expected_version`. A `replace` request starts a fresh prompt at the teacher's point. The server reruns recognition and returns a new question version with its crop and answer choices. The original frozen observation remains available for inspection.
+
 ## Not asking about known things
 
 A thing recognised at appearance ≥ 0.8 (`KNOWN`) is labelled, placed and not asked about. Before asking about an unrecognised region, the backend looks for known things inside its box: recognised regions in the same frame, and things placed earlier in the capture's 3D world, projected into the current view with the frame's pose and checked against LiDAR depth for occlusion (`spatial.project`). Each is segmented on its own and its whole outline subtracted (`perception.segment_excluding`); if little remains, or the remainder is itself known, nothing is asked.

@@ -31,3 +31,5 @@ Transcripts/
 outputs/
 GoogleService-Info.plist
 google-services.json
+ios/App/Models/
+ios/Tools/*/.build/

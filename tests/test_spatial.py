@@ -56,3 +56,19 @@ def test_project_inverts_world_extent_and_hides_occluded_points():
     assert project(centre, camera, depth) is not None
     assert project(centre, camera, np.full((192, 256), 1.0)) is None  # something nearer covers it
     assert project([0, 0, 1.0], camera) is None  # behind the camera
+
+
+def test_a_part_or_second_outline_of_a_thing_is_not_a_neighbour_but_a_container_is():
+    from grounded_memory.spatial import image_relations, same_thing
+
+    roll = [0.2, 0.2, 0.4, 0.6]
+    assert same_thing(roll, [0.25, 0.2, 0.3, 0.15])  # its top, outlined separately
+    assert same_thing(roll, [0.22, 0.22, 0.38, 0.55])  # another outline of all of it
+    assert not same_thing(roll, [0.0, 0.0, 1.0, 1.0])  # something much larger around it
+    assert not same_thing(roll, [0.7, 0.2, 0.2, 0.3])  # something beside it
+    # Seen from a part a third of its size, the whole is not a container. Geometry cannot tell a
+    # whole more than four times larger from a case around the part; that needs a teacher or depth.
+    assert same_thing([0.2, 0.2, 0.4, 0.2], roll)
+    regions = image_relations([dict(id="roll", bbox=roll), dict(id="top", bbox=[0.25, 0.2, 0.3, 0.15]),
+                               dict(id="case", bbox=[0.0, 0.0, 1.0, 1.0])])
+    assert {r["other"] for r in regions[0]["relations"]} == {"case"}

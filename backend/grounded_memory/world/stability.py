@@ -9,6 +9,7 @@ import numpy as np
 
 from ..store import uid
 from .localization import similarity
+from .recognition import known_thing
 from .repository import get, meta, put, rows, set_meta
 
 SAME_REGION = 0.85  # the existing threshold for treating two unlabelled region crops as one thing
@@ -51,9 +52,8 @@ def annotate(db, episode, observation, estimate):
     covered = None
     memory = rows(db, "place_regions", "json_extract(payload, '$.place_id')=?", (place_id,))
     for region in regions:
-        match = next(iter(region.get("matches") or []), None)
         features = region.get("features") or []
-        if (match and match["appearance"] >= 0.8) or not features:
+        if known_thing(region) or not features:
             continue
         scored = [
             (similarity(features, r["features"]), r) for r in memory if r["encoder"] == observation.encoder

@@ -39,6 +39,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/episodes/{episode_id}/origin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Origin */
+        post: operations["origin_api_v2_episodes__episode_id__origin_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Settings */
+        get: operations["settings_api_v2_settings_get"];
+        /** Configure */
+        put: operations["configure_api_v2_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Knowledge
+         * @description Places, things, kinds, differences and explanations as taught, with learning progress.
+         *
+         *     With an episode, `recap` lists that recording's questions and the teacher's replies.
+         */
+        get: operations["knowledge_api_v2_knowledge_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/episodes/{episode_id}/state": {
         parameters: {
             query?: never;
@@ -118,6 +175,106 @@ export interface paths {
         put?: never;
         /** Touch */
         post: operations["touch_api_v2_questions__question_id__touch_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/questions/{question_id}/recognition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recognition
+         * @description Why the learner asked (the evidence when it asked), and how it reads the view now.
+         */
+        get: operations["recognition_api_v2_questions__question_id__recognition_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/interpretations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Interpretations
+         * @description Proposed readings of the teacher's explanations, awaiting review. None of them teach.
+         */
+        get: operations["interpretations_api_v2_interpretations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/interpretations/{interpretation_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm
+         * @description The teacher's review: confirmed facts become beliefs; the rest stay unconfirmed proposals.
+         */
+        post: operations["confirm_api_v2_interpretations__interpretation_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/teachings/{teaching_id}/interpret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Interpret Teaching
+         * @description Ask the local language model for a reading of an explanation, as another proposal.
+         */
+        post: operations["interpret_teaching_api_v2_teachings__teaching_id__interpret_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/categories/{concept_id}/same_as": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Same Kind As
+         * @description Two names for one kind of thing. Retracting the belief separates them again.
+         */
+        post: operations["same_kind_as_api_v2_categories__concept_id__same_as_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -768,7 +925,7 @@ export interface paths {
         put?: never;
         /**
          * Point
-         * @description The person tapped something in the latest frame: ask about exactly that object.
+         * @description The person pointed into the latest frame or selected one of its retained outlines.
          */
         post: operations["point_api_sessions__sid__point_post"];
         delete?: never;
@@ -792,6 +949,26 @@ export interface paths {
          *     step SAM's options smaller or larger, or start over from the original proposal.
          */
         post: operations["refine_api_sessions__sid__question_refine_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/questions/{qid}/refine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refine World Question
+         * @description Correct a question's outline on its frozen frame. The reply version changes with the outline.
+         */
+        post: operations["refine_world_question_api_v2_questions__qid__refine_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1181,6 +1358,18 @@ export interface components {
             /** Previous Revision */
             previous_revision?: string | null;
         };
+        /**
+         * AnswerOption
+         * @description One answer a question offers; a reply chooses it by id.
+         */
+        AnswerOption: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        } & {
+            [key: string]: unknown;
+        };
         /** BeliefRecord */
         BeliefRecord: {
             /** Id */
@@ -1193,6 +1382,8 @@ export interface components {
             predicate: string;
             /** Value */
             value: string;
+            /** Value Label */
+            value_label: string | null;
             source: components["schemas"]["SourceRecord"];
             /** Context Label */
             context_label: string | null;
@@ -1317,6 +1508,20 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** Confirmation */
+        Confirmation: {
+            /** Id */
+            id: string;
+            /** Facts */
+            facts?: {
+                [key: string]: string | null;
+            };
+            /**
+             * Teacher Id
+             * @default local-human
+             */
+            teacher_id: string;
+        };
         /** Context */
         Context: {
             /**
@@ -1379,7 +1584,7 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "pause" | "resume" | "stop";
+            action: "pause" | "resume" | "stop" | "unattended" | "attended";
         };
         /** EpisodeInput */
         EpisodeInput: {
@@ -1389,6 +1594,13 @@ export interface components {
              * @enum {string}
              */
             mode: "live" | "recall";
+            /** Origin */
+            origin?: ("own" | "elsewhere") | null;
+        };
+        /** EpisodeOrigin */
+        EpisodeOrigin: {
+            /** Origin */
+            origin: ("own" | "elsewhere") | null;
         };
         /** EvaluationInput */
         EvaluationInput: {
@@ -1455,6 +1667,61 @@ export interface components {
             /** Text */
             text: string;
         };
+        /**
+         * LearnerSettings
+         * @description How the learner paces and chooses questions. The teacher's policy, never evidence.
+         */
+        LearnerSettings: {
+            /**
+             * Preset
+             * @default balanced
+             * @enum {string}
+             */
+            preset: "quiet" | "balanced" | "curious" | "custom";
+            /**
+             * Pause Recordings For
+             * @default location
+             * @enum {string}
+             */
+            pause_recordings_for: "location" | "questions" | "nothing";
+            /**
+             * Question Interval Seconds
+             * @default 60
+             */
+            question_interval_seconds: number;
+            /**
+             * After Answer Seconds
+             * @default 5
+             */
+            after_answer_seconds: number;
+            /**
+             * Defer Untouched Seconds
+             * @default 20
+             */
+            defer_untouched_seconds: number;
+            /** Ask About */
+            ask_about: ("places" | "things" | "sounds" | "events" | "comparisons" | "causes")[];
+            /**
+             * Min Sightings
+             * @default 2
+             */
+            min_sightings: number;
+            /**
+             * Max Object Questions Per Scene
+             * @default 3
+             */
+            max_object_questions_per_scene: number;
+            /**
+             * Version
+             * @default 1
+             */
+            version: number;
+            /**
+             * Updated By
+             * @default default
+             */
+            updated_by: string;
+        };
         /** LocationEstimate */
         LocationEstimate: {
             /** Place Id */
@@ -1469,7 +1736,7 @@ export interface components {
              * @default unknown
              * @enum {string}
              */
-            certainty: "unknown" | "tentative" | "recognized" | "taught";
+            certainty: "unknown" | "tentative" | "recognized" | "taught" | "not_a_place";
             /** Candidates */
             candidates: components["schemas"]["PlaceCandidate"][];
             /** Evidence Ids */
@@ -1546,6 +1813,13 @@ export interface components {
         Pair: {
             /** Code */
             code: string;
+        };
+        /** PhotoProposal */
+        PhotoProposal: {
+            /** Proposal Id */
+            proposal_id: string;
+            /** Frame */
+            frame: string;
         };
         /** PlaceCandidate */
         PlaceCandidate: {
@@ -1638,6 +1912,17 @@ export interface components {
             label: string | null;
             /** Candidates */
             candidates: components["schemas"]["PlaceCandidate"][];
+            scene_kind: components["schemas"]["SceneKind"] | null;
+            /** Mode */
+            mode: string | null;
+            /** Proposed */
+            proposed: components["schemas"]["ThingCandidate"][];
+            /** Options */
+            options: components["schemas"]["AnswerOption"][];
+            /** Recognition */
+            recognition: {
+                [key: string]: unknown;
+            } | null;
         } & {
             [key: string]: unknown;
         };
@@ -1656,7 +1941,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "locate" | "identify" | "explain" | "clarify" | "predict" | "intervene";
+            kind: "locate" | "identify" | "explain" | "clarify" | "predict" | "intervene" | "compare" | "context" | "relation";
             /** Text */
             text: string;
             /** Reason */
@@ -1673,6 +1958,11 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "open" | "dismissed" | "answered";
+            /**
+             * Deferred
+             * @default false
+             */
+            deferred: boolean;
             /** Created At */
             created_at: number;
             /** Shown At */
@@ -1780,6 +2070,38 @@ export interface components {
             /** Actor */
             actor: string;
         };
+        /** SameKind */
+        SameKind: {
+            /** Target */
+            target: string;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Teacher Id
+             * @default local-human
+             */
+            teacher_id: string;
+        };
+        /** SceneKind */
+        SceneKind: {
+            /** Concept Id */
+            concept_id: string;
+            /** Label */
+            label: string;
+            /** Phrase */
+            phrase: string;
+            /** Confidence */
+            confidence: number;
+            /** Objects */
+            objects: string[];
+            /** Places */
+            places: number;
+            /** Relation */
+            relation: string | null;
+        };
         /** SelectionInput */
         SelectionInput: {
             /** Record Ids */
@@ -1809,6 +2131,32 @@ export interface components {
              * @enum {string}
              */
             mode: "live" | "recall";
+        };
+        /** SettingsChange */
+        SettingsChange: {
+            /** Preset */
+            preset?: ("quiet" | "balanced" | "curious" | "custom") | null;
+            /** Pause Recordings For */
+            pause_recordings_for?: ("location" | "questions" | "nothing") | null;
+            /** Question Interval Seconds */
+            question_interval_seconds?: number | null;
+            /** After Answer Seconds */
+            after_answer_seconds?: number | null;
+            /** Defer Untouched Seconds */
+            defer_untouched_seconds?: number | null;
+            /** Ask About */
+            ask_about?: ("places" | "things" | "sounds" | "events" | "comparisons" | "causes")[] | null;
+            /** Min Sightings */
+            min_sightings?: number | null;
+            /** Max Object Questions Per Scene */
+            max_object_questions_per_scene?: number | null;
+            /** Expected Version */
+            expected_version: number;
+            /**
+             * Teacher Id
+             * @default local-human
+             */
+            teacher_id: string;
         };
         /** SourceInput */
         SourceInput: {
@@ -1897,7 +2245,7 @@ export interface components {
              * @default answer
              * @enum {string}
              */
-            response: "answer" | "yes" | "no" | "unknown" | "later" | "dismiss";
+            response: "answer" | "yes" | "no" | "unknown" | "later" | "dismiss" | "same_kind" | "not_a_place";
             /**
              * Teacher Id
              * @default local-human
@@ -1907,6 +2255,18 @@ export interface components {
             entity_id?: string | null;
             /** Label */
             label?: string | null;
+            /** Kind */
+            kind?: string | null;
+            /**
+             * Applies To
+             * @default view
+             * @enum {string}
+             */
+            applies_to: "view" | "recording";
+            /** Choice */
+            choice?: string | null;
+            /** Part Of */
+            part_of?: string | null;
             /** Cause Event */
             cause_event?: string | null;
             /** Expected Event */
@@ -1918,6 +2278,29 @@ export interface components {
             horizon_seconds: number;
             /** Audio Ref */
             audio_ref?: string | null;
+        };
+        /**
+         * ThingCandidate
+         * @description A learned category a question proposes for an observed thing, with recognition's probability.
+         */
+        ThingCandidate: {
+            /** Concept Id */
+            concept_id: string;
+            /** Label */
+            label: string;
+            /** Phrase */
+            phrase: string;
+            /** Probability */
+            probability: number;
+            /** Instance Id */
+            instance_id: string | null;
+            /**
+             * Same Individual
+             * @default 0
+             */
+            same_individual: number;
+        } & {
+            [key: string]: unknown;
         };
         /** TriageInput */
         TriageInput: {
@@ -1967,12 +2350,55 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** WorldRefine */
+        WorldRefine: {
+            /** Expected Version */
+            expected_version: number;
+            /**
+             * Points
+             * @default []
+             */
+            points: [
+                number,
+                number,
+                boolean
+            ][];
+            /** Granularity */
+            granularity?: ("smaller" | "larger") | null;
+            /**
+             * Reset
+             * @default false
+             */
+            reset: boolean;
+            /**
+             * Replace
+             * @default false
+             */
+            replace: boolean;
+            /**
+             * Different Object
+             * @default false
+             */
+            different_object: boolean;
+        };
         /** WorldState */
         WorldState: {
             /** Learner Id */
             learner_id: string;
             /** Episode Id */
             episode_id: string | null;
+            /** Mode */
+            mode: string | null;
+            /** Origin */
+            origin: ("own" | "elsewhere") | null;
+            /** Awaiting */
+            awaiting: string | null;
+            /**
+             * Unattended
+             * @default false
+             */
+            unattended: boolean;
+            settings: components["schemas"]["LearnerSettings"];
             location: components["schemas"]["LocationEstimate"];
             executive: components["schemas"]["Executive"];
             attention: components["schemas"]["Question"] | null;
@@ -2078,6 +2504,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorldState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    origin_api_v2_episodes__episode_id__origin_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                episode_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpisodeOrigin"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settings_api_v2_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerSettings"];
+                };
+            };
+        };
+    };
+    configure_api_v2_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsChange"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerSettings"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    knowledge_api_v2_knowledge_get: {
+        parameters: {
+            query?: {
+                episode_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -2237,6 +2782,169 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recognition_api_v2_questions__question_id__recognition_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interpretations_api_v2_interpretations_get: {
+        parameters: {
+            query?: {
+                episode_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_api_v2_interpretations__interpretation_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                interpretation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirmation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interpret_teaching_api_v2_teachings__teaching_id__interpret_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                teaching_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    same_kind_as_api_v2_categories__concept_id__same_as_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SameKind"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -3449,7 +4157,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Point"];
+                "application/json": components["schemas"]["Point"] | components["schemas"]["PhotoProposal"];
             };
         };
         responses: {
@@ -3485,6 +4193,41 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Refine"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refine_world_question_api_v2_questions__qid__refine_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldRefine"];
             };
         };
         responses: {

@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from .dialogue import DialogueAdapter
 from .lifecycle import exit_with_parent
-from .media import frames, multimodal_samples, probe
+from .media import SceneCuts, frames, media_kind, multimodal_samples, probe
 from .perception import analyze, preview, rank_matches, segment_excluding, segment_point
 from .perception import resize as resize_region
 from .perception import segment as segment_prompt
@@ -27,14 +27,17 @@ from .pipeline.routes import router as pipeline_router
 from .pipeline.storage import Ledger
 from .spatial import camera_from, project, relations
 from .store import MemoryRepository, uid
-from .world.contracts import ObservationEnvelope
-from .world.engine import WorldEngine
+from .world.contracts import ObservationEnvelope, Question
+from .world.engine import Conflict, WorldEngine, clean_region
 from .world.routes import router as world_router
 from .world.sensing import audio_features
 
 ROOT = Path(os.getenv("GM_DATA_DIR") or Path.home() / "Library/Application Support/Grounded Memory")
 store = MemoryRepository(ROOT)
-world = WorldEngine(store)
+photo_questions = os.getenv("GM_PHOTO_QUESTIONS")
+world = WorldEngine(
+    store, focused_photo_questions=photo_questions == "focused", sam_photo_questions=photo_questions == "sam",
+)
 # Analysis frames and crops are transient; only question/teaching evidence and periodic
 # timeline frames are copied into assets. The recording remains the complete source.
 WORK = ROOT / "work"
@@ -76,7 +79,7 @@ def pairing_secret():
 
 SECRET = pairing_secret()
 for interrupted in store.sessions():
-    if interrupted["status"] in ("live", "processing"):
+    if interrupted["status"] in ("live", "processing", "waiting"):
         interrupted["status"] = "interrupted"
         store.save_session(interrupted)
         store.event(interrupted["id"], "interrupted_by_restart")
@@ -84,6 +87,7 @@ PAIR_ISSUED = time.time()
 print("\nGrounded Memory pairing code: " + PAIR_CODE + "\n", flush=True)
 pool = None
 tasks = {}
+scenes = {}
 peers = {}
 last_question = {}
 last_kept = {}
@@ -304,10 +308,16 @@ async def complete(sid: str):
         if final.name not in s["recordings"]:
             s["recordings"].append(final.name)
     else:
-        s.update(source_id=digest, source=final.name, metadata=metadata)
+        s.update(source_id=digest, source=final.name, metadata=metadata, media_kind=media_kind(metadata))
     # Native source stays untouched. Normalized preview is a derived browser asset.
-    preview = ROOT / "assets" / (digest + ".mp4")
+    kind = "video" if s["mode"] == "live" else s["media_kind"]
+    preview = ROOT / "assets" / (digest + {"video": ".mp4", "audio": ".m4a", "image": ".jpg"}[kind])
     if not preview.exists():
+        conversion = {
+            "video": ["-vf", "scale=960:-2", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac"],
+            "audio": ["-vn", "-c:a", "aac"],
+            "image": ["-frames:v", "1", "-vf", "scale='min(1600,iw)':-2"],
+        }[kind]
         proc = await asyncio.create_subprocess_exec(
             "ffmpeg",
             "-v",
@@ -315,16 +325,8 @@ async def complete(sid: str):
             "-y",
             "-i",
             str(final),
-            "-vf",
-            "scale=960:-2",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "ultrafast",
-            "-c:a",
-            "aac",
-            "-movflags",
-            "+faststart",
+            *conversion,
+            *(["-movflags", "+faststart"] if kind != "image" else []),
             str(preview),
             stderr=asyncio.subprocess.PIPE,
         )
@@ -335,7 +337,9 @@ async def complete(sid: str):
     store.save_session(s)
     first = s["mode"] != "live" and await asyncio.to_thread(lambda: next(frames(final, WORK), None))
     if first:
-        await accept_frame(sid, first[0], first[1], None, digest, file_sensor(metadata))
+        await accept_frame(
+            sid, first[0], first[1], None, digest, file_sensor(metadata), still=kind == "image"
+        )
     return store.session(sid)
 
 
@@ -352,8 +356,12 @@ async def worker(function, *args):
     return await asyncio.get_running_loop().run_in_executor(pool, function, *args)
 
 
-async def inference(frame, previous, geometry=None):
-    return await worker(analyze, str(frame), previous, str(WORK), geometry)
+async def inference(frame, previous, geometry=None, *, still=False, preferences=None):
+    return await worker(analyze, str(frame), previous, str(WORK), geometry, still, preferences)
+
+
+def visual_sample_id(source_id, offset):
+    return hashlib.sha256(f"{source_id}:{offset}:vision".encode()).hexdigest()
 
 
 def geometry_paths(geometry):
@@ -376,7 +384,9 @@ async def outline(question):
     try:
         if frame is not None:
             question["preview"] = retain(
-                await asyncio.to_thread(preview, str(frame), question["region"], str(WORK))
+                await asyncio.to_thread(
+                    preview, str(frame), question["region"], str(WORK), frame_path(question["region"]["asset"])
+                )
             )
     except (ValueError, OSError, cv2.error):
         question["preview"] = None  # a convenience; the crop and frame remain the evidence
@@ -412,10 +422,37 @@ def update_located(sid, s, result, offset):
         s["relations"] = found
 
 
+def scene_clock(source_id, index):
+    """Each scene of an edited recording has its own clock; the first keeps the recording's."""
+    return source_id if index == 0 else f"{source_id}#scene{index}"
+
+
 async def accept_frame(
-    sid, offset, path, previous, source_id, sensor_id=None, geometry=None, sample_meta=None
+    sid,
+    offset,
+    path,
+    previous,
+    source_id,
+    sensor_id=None,
+    geometry=None,
+    sample_meta=None,
+    scenes=None,
+    still=False,
 ):
-    result = await inference(path, previous, geometry_paths(geometry))
+    options = {"still": True} if still else {}
+    if still and (preferences := world.photo_preferences(source_id)):
+        options["preferences"] = preferences
+    result = await inference(path, previous, geometry_paths(geometry), **options)
+    transitional = False
+    if scenes is not None:
+        index, cut = scenes.update(result["scene_features"])
+        sample_meta = dict(sample_meta or {}, clock_id=scene_clock(source_id, index))
+        transitional = scenes.settling
+        if transitional:
+            # Motion measured across an edit compares two different scenes, not movement in one.
+            for name in ("camera_motion", "world_motion", "world_motion_box"):
+                result.pop(name, None)
+            result.update(global_motion=0, local_motion=0)
     candidate = None
     s = store.session(sid)
     sensor = store.sensors().get(sensor_id, {}) if sensor_id else {}
@@ -438,8 +475,7 @@ async def accept_frame(
             s["relations"] = []
             s["tracking_frame_id"] = tracking
         envelope = ObservationEnvelope(
-            id=sample_meta.get("observation_id")
-            or hashlib.sha256(f"{source_id}:{offset}:vision".encode()).hexdigest(),
+            id=sample_meta.get("observation_id") or visual_sample_id(source_id, offset),
             episode_id=sid,
             source_id=source_id,
             sensor_id=sensor_id or "unknown-camera",
@@ -452,7 +488,8 @@ async def accept_frame(
             evidence_refs=[result["frame"]],
             features=result["scene_features"],
             encoder=result["encoder"],
-            quality=min(1, result.get("sharpness", 100) / 100),
+            # A frame inside a cut or dissolve is kept as evidence but is no view to learn from.
+            quality=0.1 if transitional else min(1, result.get("sharpness", 100) / 100),
             measurements=dict(
                 regions=result["regions"],
                 projection=projection,
@@ -465,9 +502,17 @@ async def accept_frame(
                 camera_motion=result.get("camera_motion"),
                 world_motion=result.get("world_motion"),
                 world_motion_box=result.get("world_motion_box"),
+                # A photograph is all the looking there is: one sighting must be enough to ask.
+                **({"still": True} if still else {}),
+                **({"photo_inventory": True} if result.get("photo_inventory") else {}),
+                **({"photo_attention": result["photo_attention"]} if result.get("photo_attention") else {}),
+                **({"transition": True} if transitional else {}),
             ),
         )
         world.observe(envelope, retain_evidence=lambda names: [retain(name) for name in names])
+        if result.get("photo_inventory"):
+            for region in result["regions"]:
+                retain(region["asset"])
         snapshot = world.state(sid)
         estimate = snapshot.location
         active = snapshot.attention
@@ -708,17 +753,40 @@ def accept_audio(sid, offset, pcm, rate, source_id, clock_id, playback=False):
     )
 
 
+async def wait_for_teacher(sid):
+    """A recording pauses until its teacher answers where it is (or, if chosen, every question)."""
+    reason = await asyncio.to_thread(world.awaiting, sid)
+    if not reason:
+        return
+    s = store.session(sid)
+    s.update(status="waiting", waiting_for=reason)
+    store.save_session(s)
+    while reason:
+        await asyncio.sleep(0.5)
+        reason = await asyncio.to_thread(world.awaiting, sid)
+    s = store.session(sid)
+    s.update(status="processing", waiting_for=None)
+    store.save_session(s)
+
+
 async def run_file(sid):
     s = store.session(sid)
     sensor_id = file_sensor(s.get("metadata") or {})
     previous = None
+    # Scene boundaries are found while watching; the detector starts afresh with each run.
+    scenes[sid] = SceneCuts()
     try:
         modern = s.get("world_version") == 2
-        iterator = (
-            multimodal_samples(ROOT / "assets" / s["source"], WORK)
-            if modern
-            else frames(ROOT / "assets" / s["source"], WORK)
-        )
+        still = s.get("media_kind") == "image"
+        existing = world.observation(visual_sample_id(s["source_id"], 0.0)) if modern and still else None
+        if existing and existing["episode_id"] == sid:
+            # Upload already observed the only sample. Keep its stored evidence if the learner or
+            # the proposal algorithm changed, including when resuming a photo after a restart.
+            await wait_for_teacher(sid)
+            iterator = iter(())
+        else:
+            source = ROOT / "assets" / s["source"]
+            iterator = multimodal_samples(source, WORK) if modern else frames(source, WORK)
         while True:
             item = await asyncio.to_thread(lambda: next(iterator, None))
             if item is None:
@@ -727,15 +795,27 @@ async def run_file(sid):
                 offset, modality, content = item
                 if modality == "audio":
                     pcm, rate = content
+                    clock = scene_clock(s["source_id"], scenes[sid].index)
                     await asyncio.to_thread(
-                        accept_audio, sid, offset, pcm, rate, s["source_id"] + ":audio", s["source_id"]
+                        accept_audio, sid, offset, pcm, rate, s["source_id"] + ":audio", clock
                     )
                     continue
                 path = content
             else:
                 offset, path = item
-            await accept_frame(sid, offset, path, previous, s["source_id"], sensor_id)
+            await accept_frame(
+                sid,
+                offset,
+                path,
+                previous,
+                s["source_id"],
+                sensor_id,
+                scenes=scenes[sid] if modern else None,
+                still=still,
+            )
             previous = str(path)
+            if modern:
+                await wait_for_teacher(sid)
         s = store.session(sid)
         retain((s.get("latest") or {}).get("frame"))
         s["status"] = "complete"
@@ -784,7 +864,7 @@ def lean(session):
     """Session state for the native client, without feature vectors."""
 
     def region(r):
-        return {k: v for k, v in r.items() if k != "features"}
+        return {k: v for k, v in r.items() if k not in ("features", "foreground_v1")}
 
     latest = session.get("latest") or {}
     question = session.get("question")
@@ -838,9 +918,14 @@ class Point(BaseModel):
     y: float = Field(ge=0, le=1)
 
 
+class PhotoProposal(BaseModel):
+    proposal_id: str
+    frame: str
+
+
 @app.post("/api/sessions/{sid}/point")
-async def point(sid: str, body: Point):
-    """The person tapped something in the latest frame: ask about exactly that object."""
+async def point(sid: str, body: Point | PhotoProposal):
+    """The person pointed into the latest frame or selected one of its retained outlines."""
     s = store.session(sid)
     latest = s.get("latest") or {}
     if not s["context"] and s.get("world_version") != 2:
@@ -856,7 +941,15 @@ async def point(sid: str, body: Point):
     if not latest.get("frame") or frame is None:
         raise ValueError("No recent frame; point the camera and try again")
     geometry = latest.get("geometry")
-    region = await worker(segment_point, str(frame), (body.x, body.y), str(WORK), geometry_paths(geometry))
+    if isinstance(body, PhotoProposal):
+        if not latest.get("photo_inventory") or body.frame != latest["frame"]:
+            raise HTTPException(409, "Photo changed; review its current outlines")
+        selected = next((r for r in latest["regions"] if r["id"] == body.proposal_id), None)
+        if selected is None or frame_path(selected["asset"]) is None:
+            raise KeyError(body.proposal_id)
+        region = dict(selected)
+    else:
+        region = await worker(segment_point, str(frame), (body.x, body.y), str(WORK), geometry_paths(geometry))
     region.update(sensor_id=latest.get("sensor_id"), projection=sensor_projection(latest.get("sensor_id")))
     region["matches"] = rank_matches(region, store.entities("object"), (s["context"] or {}).get("place_id"))
     if geometry:
@@ -941,6 +1034,71 @@ async def refine(sid: str, body: Refine):
         world.refine_question(s["question"])
     store.event(sid, "outline_corrected", question=body.question_id, reset=body.reset)
     return lean(s)
+
+
+class WorldRefine(BaseModel):
+    expected_version: int = Field(ge=1)
+    points: list[tuple[float, float, bool]] = []
+    granularity: Literal["smaller", "larger"] | None = None
+    reset: bool = False
+    replace: bool = False
+    different_object: bool = False
+
+
+@app.post("/api/v2/questions/{qid}/refine")
+async def refine_world_question(qid: str, body: WorldRefine):
+    """Correct a question's outline on its frozen frame. The reply version changes with the outline."""
+    question = world.question(qid)
+    if not question:
+        raise KeyError(qid)
+    if question["version"] != body.expected_version or question["status"] not in ("open", "active"):
+        raise HTTPException(409, "Question changed; review current evidence")
+    if not question.get("region"):
+        raise ValueError("This question has no outline to correct")
+    frame = frame_path(next((r for r in question["evidence_refs"] if r.endswith(".jpg")), None))
+    if frame is None:
+        raise ValueError("The frozen frame for this question is no longer available")
+    observation = world.observation(question["observation_ids"][0]) or {}
+    geometry = geometry_paths((observation.get("measurements") or {}).get("geometry"))
+    original = question.get("original_region") or question["region"]
+    if body.different_object and not body.replace:
+        raise ValueError("Point to the different object first")
+    if body.replace and (body.reset or body.granularity or not any(p[2] for p in body.points)):
+        raise ValueError("Tap the other thing in the picture")
+    if any(not (0 <= x <= 1 and 0 <= y <= 1) for x, y, _ in body.points):
+        raise ValueError("Point inside the picture")
+    if body.reset:
+        region = original
+    elif body.granularity:
+        crop = frame_path(question["region"]["asset"])
+        region = await worker(
+            resize_region, str(frame), question["region"], body.granularity, str(WORK), geometry, str(crop)
+        )
+    else:
+        prompt = dict(question["region"].get("prompt") or {})
+        points = [] if body.replace else list(prompt.get("points") or [])
+        points.extend(list(p) for p in body.points)
+        if not points:
+            raise ValueError("Tap what belongs to the thing, or choose Larger or Smaller")
+        if not any(include for *_, include in points):
+            x, y, w, h = question["region"]["bbox"]
+            points.insert(0, [x + w / 2, y + h / 2, True])
+        region = await worker(segment_prompt, str(frame), dict(points=points, box=None), str(WORK), geometry)
+    region.update(sensor_id=original.get("sensor_id"), projection=original.get("projection", "unknown"))
+    region["matches"] = rank_matches(
+        region, world.recognizable_entities("object"), question["proposition"].get("place_id")
+    )
+    retain(region["asset"])
+    try:
+        refined = world.refine_question(
+            dict(id=qid, region=region, replace=body.replace, reset=body.reset, different_object=body.different_object),
+            expected_version=body.expected_version,
+        )
+    except Conflict as exc:
+        raise HTTPException(409, str(exc)) from exc
+    return Question.model_validate(
+        {k: v for k, v in dict(refined, region=clean_region(refined["region"])).items() if k in Question.model_fields}
+    )
 
 
 @app.get("/api/sessions/{sid}/relations")
@@ -1156,7 +1314,7 @@ def teach_from(q, body):
 
 
 def lean_question(q):
-    region = {k: v for k, v in q["region"].items() if k != "features"}
+    region = {k: v for k, v in q["region"].items() if k not in ("features", "foreground_v1")}
     keep = ("id", "text", "frame", "preview", "media_time", "status", "reason", "session_id")
     return dict({k: q.get(k) for k in keep}, region=region, place=q["context"]["label"])
 

@@ -164,6 +164,15 @@ class WorldRepository:
             db.execute(
                 "CREATE INDEX IF NOT EXISTS world_place_regions_place ON world_place_regions(json_extract(payload, '$.place_id'))"
             )
+            # Teacher-confirmed sightings of categories, and proposed readings of explanations.
+            for table in ("sightings", "interpretations"):
+                db.execute(f"CREATE TABLE IF NOT EXISTS world_{table}(id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS world_belief_predicate ON world_beliefs(json_extract(payload, '$.predicate'))"
+            )
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS world_interpretation_teaching ON world_interpretations(json_extract(payload, '$.teaching_id'))"
+            )
             for table in ("observations", "questions", "events", "predictions"):
                 db.execute(
                     f"CREATE INDEX IF NOT EXISTS world_{table}_episode ON world_{table}(json_extract(payload, '$.episode_id'))"

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 3100",
     "types": "tsc --noEmit",
-    "test:guidance": "node --test tests/guidance.test.mjs"
+    "test:guidance": "node --test tests/guidance.test.mjs tests/teach.test.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

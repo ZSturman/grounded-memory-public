@@ -458,7 +458,8 @@ def test_revisit_marks_returning_regions_as_fixtures_and_asks_about_what_is_new(
     engine, _ = learner
     kitchen = teach_place(engine, features=[1, 0, 0])
     chair = region("chair", [0, 1, 0, 0])
-    sample(engine, "first-look", 1, features=[1, 0, 0], measurements={"regions": [chair]})
+    for t in (1, 2):
+        sample(engine, f"look{t}", t, features=[1, 0, 0], measurements={"regions": [chair]})
     engine.create_episode("revisit")
     ball = region("ball", [0, 0, 0, 1])
     fragment = region("fragment", [0, 0, 1, 0])
@@ -478,7 +479,9 @@ def test_revisit_marks_returning_regions_as_fixtures_and_asks_about_what_is_new(
     assert memory["fragment.png"]["status"] == "new_candidate"
     asked = {q.region.id: q for q in engine.state().questions if q.region}
     assert asked["ball"].text == "This wasn't here before. What is it?"
-    assert asked["fragment"].text == "What is this?"
+    # A one-frame glimpse is not worth a question; the chair, seen twice, was asked about.
+    assert "fragment" not in asked
+    assert asked["chair"].text == "What is this?"
     assert asked["ball"].priority > asked["chair"].priority
 
 

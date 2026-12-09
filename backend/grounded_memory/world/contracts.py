@@ -50,6 +50,37 @@ class RegionEvidence(BaseModel):
     salience: float = 0
 
 
+class ThingCandidate(BaseModel):
+    """A learned category a question proposes for an observed thing, with recognition's probability."""
+
+    model_config = ConfigDict(extra="allow", json_schema_serialization_defaults_required=True)
+    concept_id: str
+    label: str
+    phrase: str
+    probability: float
+    instance_id: str | None = None
+    # Of the ways this view fits the category, how much is "the same individual seen before".
+    same_individual: float = 0
+
+
+class AnswerOption(BaseModel):
+    """One answer a question offers; a reply chooses it by id."""
+
+    model_config = ConfigDict(extra="allow", json_schema_serialization_defaults_required=True)
+    id: str
+    text: str
+
+
+class SceneKind(Contract):
+    concept_id: str
+    label: str
+    phrase: str
+    confidence: float
+    objects: list[str]
+    places: int
+    relation: str | None = None
+
+
 class Proposition(BaseModel):
     model_config = ConfigDict(extra="allow", json_schema_serialization_defaults_required=True)
     place_id: str | None = None
@@ -58,12 +89,20 @@ class Proposition(BaseModel):
     belief_id: str | None = None
     label: str | None = None
     candidates: list[PlaceCandidate] = Field(default_factory=list)
+    scene_kind: SceneKind | None = None
+    # name, confirm, identity, choose, same_kind, conflict, typicality or relation.
+    mode: str | None = None
+    proposed: list[ThingCandidate] = Field(default_factory=list)
+    options: list[AnswerOption] = Field(default_factory=list)
+    # What recognition computed when the question was asked: the evidence behind it, in words and terms.
+    recognition: dict[str, Any] | None = None
 
 
 class LocationEstimate(Contract):
     place_id: str | None = None
     label: str = "Unknown place"
-    certainty: Literal["unknown", "tentative", "recognized", "taught"] = "unknown"
+    # not_a_place: the teacher said this stretch of a recording shows no physical place (a title card).
+    certainty: Literal["unknown", "tentative", "recognized", "taught", "not_a_place"] = "unknown"
     candidates: list[PlaceCandidate] = Field(default_factory=list)
     evidence_ids: list[str] = Field(default_factory=list)
     previous_place_id: str | None = None
@@ -75,7 +114,10 @@ class Question(Contract):
     id: str
     episode_id: str
     version: int = 1
-    kind: Literal["locate", "identify", "explain", "clarify", "predict", "intervene"]
+    # context: is this kind of thing usually found here; relation: how two recognized things relate.
+    kind: Literal[
+        "locate", "identify", "explain", "clarify", "predict", "intervene", "compare", "context", "relation"
+    ]
     text: str
     reason: str
     evidence_refs: list[str] = Field(default_factory=list)
@@ -83,6 +125,8 @@ class Question(Contract):
     proposition: Proposition = Field(default_factory=Proposition)
     region: RegionEvidence | None = None
     status: Literal["active", "open", "dismissed", "answered"] = "open"
+    # Saved for later: kept open, but not asked proactively until the teacher chooses it.
+    deferred: bool = False
     created_at: float
     shown_at: float | None = None
     touched_at: float | None = None
@@ -94,10 +138,22 @@ class TeachingReply(Contract):
     id: str = Field(min_length=1, max_length=200)
     question_version: int = 1
     text: str = Field(default="", max_length=5000)
-    response: Literal["answer", "yes", "no", "unknown", "later", "dismiss"] = "answer"
+    # same_kind: another thing of the kind proposed, not the same individual.
+    # not_a_place: this part of a recording shows no physical place (a title card or graphic).
+    response: Literal[
+        "answer", "yes", "no", "unknown", "later", "dismiss", "same_kind", "not_a_place"
+    ] = "answer"
     teacher_id: str = Field(default="local-human", min_length=1, max_length=200)
     entity_id: str | None = None
     label: str | None = Field(default=None, max_length=200)
+    # A broader kind named by the teacher ("a digital clock is a kind of clock"), never inferred.
+    kind: str | None = Field(default=None, max_length=200)
+    # A place answer can cover the rest of the recording, so later scene cuts need not ask again.
+    applies_to: Literal["view", "recording"] = "view"
+    # One of the answers a question offered (its proposition's `options`), chosen by the teacher.
+    choice: str | None = Field(default=None, max_length=100)
+    # A place answer can say what larger place this one is part of ("the kitchen of the community hall").
+    part_of: str | None = Field(default=None, max_length=200)
     # These are teacher-selected event names, not guesses extracted from model world knowledge.
     cause_event: str | None = Field(default=None, max_length=200)
     expected_event: str | None = Field(default=None, max_length=200)
@@ -108,9 +164,48 @@ class TeachingReply(Contract):
     def has_answer(self):
         if self.response == "answer" and not self.text.strip():
             raise ValueError("An answer needs your words.")
-        if self.label and self.label.casefold() not in self.text.casefold():
-            raise ValueError("A name must be present in the teacher's answer.")
+        for word in (self.label, self.kind, self.part_of):
+            if word and word.casefold() not in self.text.casefold():
+                raise ValueError("A name or kind must be present in the teacher's answer.")
         return self
+
+
+ASK_ABOUT = ("places", "things", "sounds", "events", "comparisons", "causes")
+
+
+class LearnerSettings(Contract):
+    """How the learner paces and chooses questions. The teacher's policy, never evidence."""
+
+    preset: Literal["quiet", "balanced", "curious", "custom"] = "balanced"
+    # Recordings pause until the teacher answers: where each scene is, every question, or nothing.
+    pause_recordings_for: Literal["location", "questions", "nothing"] = "location"
+    # Live capture: minimum seconds between proactive questions, and after an answer.
+    question_interval_seconds: float = Field(default=60, ge=0, le=3600)
+    after_answer_seconds: float = Field(default=5, ge=0, le=3600)
+    # Live capture: an untouched question is saved for later after this long (0 keeps it open).
+    defer_untouched_seconds: float = Field(default=20, ge=0, le=3600)
+    ask_about: list[Literal["places", "things", "sounds", "events", "comparisons", "causes"]] = Field(
+        default_factory=lambda: list(ASK_ABOUT)
+    )
+    # A region must be seen this many times, at least a second apart, before "What is this?".
+    min_sightings: int = Field(default=2, ge=1, le=20)
+    # Per scene and place: at most this many "What is this?" and, separately, "What is that sound?".
+    max_object_questions_per_scene: int = Field(default=3, ge=0, le=50)
+    version: int = 1
+    updated_by: str = "default"
+
+
+class SettingsChange(Contract):
+    preset: Literal["quiet", "balanced", "curious", "custom"] | None = None
+    pause_recordings_for: Literal["location", "questions", "nothing"] | None = None
+    question_interval_seconds: float | None = Field(default=None, ge=0, le=3600)
+    after_answer_seconds: float | None = Field(default=None, ge=0, le=3600)
+    defer_untouched_seconds: float | None = Field(default=None, ge=0, le=3600)
+    ask_about: list[Literal["places", "things", "sounds", "events", "comparisons", "causes"]] | None = None
+    min_sightings: int | None = Field(default=None, ge=1, le=20)
+    max_object_questions_per_scene: int | None = Field(default=None, ge=0, le=50)
+    expected_version: int = Field(ge=1)
+    teacher_id: str = Field(default="local-human", min_length=1, max_length=200)
 
 
 class BeliefRevision(Contract):
@@ -136,6 +231,8 @@ class BeliefRecord(BaseModel):
     subject_label: str
     predicate: str
     value: str
+    # The name of the entity or kind a value refers to, when the value is an identifier.
+    value_label: str | None = None
     source: SourceRecord
     context_label: str | None = None
     status: str
@@ -207,6 +304,15 @@ class Executive(Contract):
 class WorldState(Contract):
     learner_id: str
     episode_id: str | None = None
+    # live: the body's own experience; recall: an imported recording, paced by the teacher.
+    mode: str | None = None
+    # Whether a recording shows the learner's own surroundings ("own") or somewhere else.
+    origin: Literal["own", "elsewhere"] | None = None
+    # What an imported recording is waiting for before it continues ("location" or "question").
+    awaiting: str | None = None
+    # The teacher let this recording keep watching on its own, saving questions for later.
+    unattended: bool = False
+    settings: LearnerSettings = Field(default_factory=LearnerSettings)
     location: LocationEstimate = Field(default_factory=LocationEstimate)
     executive: Executive = Field(default_factory=Executive)
     attention: Question | None = None

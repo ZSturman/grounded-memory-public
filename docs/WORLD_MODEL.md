@@ -6,6 +6,8 @@ The learner builds an inspectable model of entities, places, events, relationshi
 
 This release predicts structured events and state changes. It does not train a generative neural world model or simulate arbitrary physics. The supported first body is a Mac plus iPhone. Robot control, intervention planning, Bluetooth and teaching between robots are later milestones.
 
+**V1 priorities.** The current focus is learning what things are, what distinguishes them, where they tend to be and how they relate: categories taught by a person, recognized again with stated uncertainty, told apart by context, corrected, and generalized. [RECOGNITION](RECOGNITION.md) describes that model, its recognition and questions, and its validation. Event, expectation and intervention learning below remain in place as infrastructure for later milestones (what things do, how they change, what causes it); they do not drive V1.
+
 ## Data ownership and flow
 
 `world/engine.py` is the ordered owner. It takes a lock and a SQLite `BEGIN IMMEDIATE` transaction for a state transition. Perception and transport do not decide what is true. An update preserves the observation, estimates location, evaluates outstanding forecasts, assesses the event against prior contextual frequencies, learns from it, and schedules attention. The assessed event is not first inserted into its own prior.
@@ -66,9 +68,36 @@ Forecast success needs the expected event within its interval. Failure needs at 
 
 Corrections, contradictions, retractions and restorations append a before/after revision. Naming corrections update the current entity label. Identity repair adds a reversible `same_as` belief: recognition uses combined exemplars, while both original identities and evidence remain stored. Retracting that identity belief separates the recognition views again. Coordinate-frame consistency remains an engineering invariant even when a teacher disputes a physical explanation.
 
+## Teaching: location first, scenes, kinds and policy
+
+[TEACHING](TEACHING.md) describes the teacher-facing design; the rules the engine enforces are:
+
+- **Location first.** While the current place is unknown and a place question about it is pending, no other question is activated (`attention.current_place_question`). The place question bypasses the interruption budget and displaces an untouched active question, which returns to the queue rather than being deferred. Observation and learning never wait.
+- **Recordings are paced by the teacher.** An episode in `recall` mode has no interruption budget and no 20-second auto-deferral. `WorldEngine.awaiting` tells the file adapter to pause until the place is established (setting `pause_recordings_for`: `location`, `questions` or `nothing`; a recording can also be set `unattended`). A view that resembles a known place gets three spaced looks to be recognized before the recording pauses. A question left active in another recording returns to that recording's queue when the teacher views a different one; a live, observing episode keeps the single interruption slot.
+- **Scenes.** The file adapter gives each scene of an edited recording its own clock (`<source>#scene<n>`), detected from DINOv2 scene embeddings by `media.SceneCuts`; frames inside a cut or dissolve are retained with quality 0.1, so they are not learned from. A new clock in a recording is a cut: location becomes unknown with the previous place as history, the location epoch advances, and pending expectations of the ended scene become `unobserved`. `applies_to: "recording"` on a place answer keeps the place across later cuts. Live clock changes keep their earlier semantics.
+- **Depictions.** `response: "not_a_place"` (recordings only) marks the question's scene as showing no physical place: no place votes, views, place questions or automatic region questions there.
+- **Origin.** Episodes may declare `origin` `own` or `elsewhere`; places taught in an `elsewhere` recording get `realm: elsewhere` and are not localization candidates for live episodes. Only live episodes update `last_location`, and only they start with a restart prior.
+- **Identity versus kind.** A recognized category is offered as “Is this X?” (`confirm`), or as “Is this the X I've seen before?” (`identity`) when the view looks like the same individual. `yes` to a category creates a new individual of it unless the teacher picks *the very same one*; `same_kind` creates a new individual of the proposed kind (or of the teacher's name, plus `kind_of` the proposed one); `no` records a counterexample and asks again. Teacher-named kinds are `concept` entities identified by their normalized words. `kind` on a reply must appear in the reply text and adds a `kind_of` belief. When two different names share their last word, a `compare` question asks whether both are kinds of it and how they differ; `yes` adds `kind_of` for both, and the teacher's words become a `differs_from` belief. No kind is inferred from model knowledge.
+- **Fewer, better questions.** An unfamiliar region must be seen on separate glimpses (`min_sightings`, default 2; a photo is one look) and a scene asks at most `max_object_questions_per_scene` such questions. Unnamed glimpses cannot be the cause or effect of a transition. Only vision observations become place views. Naming the same thing the same way again supports one `named` belief.
+- **Policy.** `LearnerSettings` (`GET`/`PUT /api/v2/settings`) is versioned, attributed and kept in `world_meta` with its history. It selects which question categories are activated; questions of a disabled category are still stored. Questions record the clock and source time they arose at.
+
+## Things, categories and context
+
+The rules the engine enforces for V1 (design and evidence in [RECOGNITION](RECOGNITION.md)):
+
+- **Recognition is not learning.** Every region of a view is recognized inside the ordered `observe` transaction, after localization, by `world/recognition.py`. The result travels with the observation as the learner's hypothesis. It never adds examples, memberships, sightings or context counts; only a teacher's reply does (`world/teaching.py`), so a guess cannot reinforce itself.
+- **Names are categories.** A taught name creates `instance_of` from the individual (or place) to the category its words name. Two things or places named alike share a category, never an identity.
+- **Corrections append.** “No, it's Y” adds a counter-sighting of the proposed category, `distinct_from` (taught) and `similar_to` (measured); the earlier examples and memberships stay. A contradicting answer about the same individual, or a near-identical view, is kept and raises a `clarify`/`conflict` question; its resolution withdraws only the clashing sighting and contests the membership with history.
+- **Context is counted from sightings.** Place, kinds of place (including those of larger places it is `part_of`), surroundings, neighbours and image-plane relations of teacher-confirmed sightings; additive smoothing; each cue capped at ×3 and the total at ×6. A kind of thing never confirmed in this kind of place, or with context against it, is checked rather than assumed.
+- **Scene kinds are hypotheses.** A repeated arrangement of distinct objects can propose a kind in a place question. Training requires a teacher-confirmed place and teacher-confirmed objects on the same observation, repeated across at least two places and source recordings. At inference the object recognizer has no contextual cues. The scene guess never sets a place, seeds a place example, or feeds back into object recognition. Confirmation assigns a new place of the stated kind. Concrete-place localization still uses its separate visual and temporal evidence.
+- **Questions are re-read.** When a view's place becomes known, its unshown thing questions are recognized again with that place (and things taken as familiar before are re-read); after a teaching, the other unshown questions of the recording are re-read and dropped if now recognized. The question version increases when its proposition changes.
+- **A corrected target is a new proposition.** `POST /api/v2/questions/{id}/refine` accepts `replace: true` plus the teacher's normalized point on the frozen frame. It reruns recognition for the new region and atomically advances the question version. The original observation stays immutable; only an answer against the corrected version can teach the new crop.
+- **Readings are proposals.** Explanations beyond the direct answer are stored as `world_interpretations`; only facts the teacher confirms become beliefs.
+- **Evidence identity.** An observation's integrity digest covers sensed evidence only; region `matches`, recognitions and other memory-derived fields are excluded, so the same frame sent again after teaching is a retry.
+
 ## Questions and clients
 
-Question kinds are `locate`, `identify`, `explain`, `clarify`, `predict` and `intervene`. A region is optional. The backend saves evidence before presenting a question. There is one proactive active question across the learner, a 60-second interruption budget, and a 20-second untouched timeout. Editing touches a question to prevent automatic deferral. A tap can bypass the proactive budget. Dismissed/deferred questions are suppressed; materially changed context or a new conflicting belief version can create another opportunity.
+Question kinds are `locate`, `identify`, `explain`, `clarify`, `predict`, `intervene`, `compare`, `context` and `relation`. A question about a thing carries `proposition.mode` (`name`, `confirm`, `identity`, `choose`, `same_kind`; `conflict`, `typicality`, `relation` for options questions), the `proposed` categories with their probabilities, any `options` a reply can `choice`, and the `recognition` evidence it was asked from. A region is optional. The backend saves evidence before presenting a question. There is one proactive active question across the learner, a 60-second interruption budget, and a 20-second untouched timeout. Editing touches a question to prevent automatic deferral. A tap can bypass the proactive budget. Dismissed/deferred questions are suppressed; materially changed context or a new conflicting belief version can create another opportunity.
 
 Answers reference a frozen question version. Refining an outline increments that version, so an offline answer to the old outline cannot silently teach the new one. Answer and revision IDs make retries idempotent. “Yes” requires a displayed proposition; “I don't know” defers instead of becoming a name. Same-named entities require explicit identity selection.
 
@@ -96,6 +125,15 @@ Generated OpenAPI at `/openapi.json` is the field-level contract. All `/api/v2` 
 | `POST /api/v2/episodes/{id}/control` | Pause/resume questions or stop the episode |
 | `POST /api/v2/episodes/{id}/playback` | Explicit source-clock playback interval |
 | `POST /api/v2/output` | Speaker output exclusion for active live capture clocks |
+| `GET`/`PUT /api/v2/settings` | Versioned teacher policy: presets, question categories, pacing, recording pauses |
+| `POST /api/v2/episodes/{id}/origin` | Whether a recording shows the learner's surroundings or somewhere else |
+| `GET /api/v2/knowledge` | Places (with kinds and larger places), learned categories with their evidence, kinds, differences, explanations, pending readings and progress; with `episode_id`, that recording's recap |
+| `POST /api/v2/questions/{id}/refine` | Larger, smaller, point or reset outline on the question's frozen frame; increments its version |
+| `GET /api/v2/questions/{id}/recognition` | The evidence the learner asked from, and how it reads that view now |
+| `GET /api/v2/interpretations` | Proposed readings of the teacher's explanations awaiting review |
+| `POST /api/v2/interpretations/{id}/confirm` | Confirm chosen facts of a reading (idempotent by review id); the rest stay unconfirmed |
+| `POST /api/v2/teachings/{id}/interpret` | Ask the local language model for another proposed reading, validated against the teacher's words |
+| `POST /api/v2/categories/{id}/same_as` | Two category names for one kind; retracting the belief separates them |
 
 The old API remains a transition adapter for capture, pairing, media, relation confirmation, and outline editing. Existing legacy sessions retain their earlier question UI. New sessions created by either updated client use v2 learning.
 

@@ -3,6 +3,7 @@
 import numpy as np
 
 from .localization import similarity
+from .recognition import known_thing
 
 
 def audio_features(pcm, sample_rate):
@@ -97,20 +98,32 @@ def sensory_events(observation, episode, entities):
                 events.append(
                     dict(key="change:motion", label="Movement", kind="change", box=m.get("world_motion_box"))
                 )
-        elif m.get("local_motion", 0) > 0.08 and not moving_camera:
+        elif m.get("local_motion", 0) > 0.08 and not moving_camera and observation.quality >= 0.5:
             events.append(dict(key="change:motion", label="Movement", kind="change"))
         current = {}
         for region in m.get("regions", []):
-            match = next(iter(region.get("matches") or []), None)
-            if match and match["appearance"] >= 0.8:
+            match = known_thing(region)
+            if match:
                 key = "object:" + match["id"]
                 current[key] = dict(label=match["label"], timestamp=observation.timestamp)
                 events.append(
-                    dict(key=key, label=match["label"], kind="object", entity_id=match["id"], region=region)
+                    dict(key=key, label=match["label"], kind="object", entity_id=match["entity_id"], region=region)
                 )
-                if key not in previous.get("objects", {}) and previous and not moving_camera:
+                # Seen a moment ago as something unfamiliar: it became recognizable (perhaps just named),
+                # it did not arrive.
+                glimpsed = any(
+                    observation.timestamp - t["last"] <= 3
+                    and similarity(t["features"], region.get("features", [])) >= 0.85
+                    for t in episode.get("region_tracks", [])
+                )
+                if key not in previous.get("objects", {}) and previous and not moving_camera and not glimpsed:
                     events.append(
-                        dict(key="appeared:" + match["id"], label=match["label"] + " appeared", kind="change")
+                        dict(
+                            key="appeared:" + match["id"],
+                            label=match["label"] + " appeared",
+                            kind="change",
+                            appearance=True,
+                        )
                     )
             elif observation.quality >= 0.5:
                 tracks = episode.setdefault("region_tracks", [])
@@ -120,9 +133,17 @@ def sensory_events(observation, episode, entities):
                 )
                 if not track:
                     track = dict(
-                        id=region["id"], features=region.get("features", []), last=observation.timestamp
+                        id=region["id"],
+                        features=region.get("features", []),
+                        last=observation.timestamp,
+                        sightings=0,
+                        counted=-1e12,
                     )
                     tracks.append(track)
+                # Separate glimpses, a second or more apart, show that something persists.
+                if observation.timestamp - track.get("counted", -1e12) >= 1:
+                    track["sightings"] = track.get("sightings", 0) + 1
+                    track["counted"] = observation.timestamp
                 track["last"] = observation.timestamp
                 events.append(
                     dict(
@@ -131,6 +152,8 @@ def sensory_events(observation, episode, entities):
                         kind="object",
                         unnamed=True,
                         region=region,
+                        sightings=track["sightings"],
+                        still=bool(m.get("still")),
                     )
                 )
         missing = episode.setdefault("missing_objects", {})
@@ -146,6 +169,7 @@ def sensory_events(observation, episode, entities):
                         key="disappeared:" + key,
                         label=missing.pop(key)["label"] + " is no longer visible",
                         kind="change",
+                        appearance=True,
                     )
                 )
         episode["visual"] = dict(brightness=brightness, pose=pose, objects=current)

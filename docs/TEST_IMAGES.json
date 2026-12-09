@@ -1,0 +1,1338 @@
+{
+ "purpose": "Freely licensed photos for real-perception recognition trials (scripts/recognition_trials.py). Files are fetched into the cache with --fetch and verified by SHA-256; they are never committed. 'teacher' is a person's answer key for each photo: what the outlined thing is (box: normalized x, y, w, h, used as the teacher's pointing prompt), and where the photo was taken (a place id and its kind) when that is visible.",
+ "cache": "build/test-images",
+ "images": {
+  "pt-kitchen-window": {
+   "title": "File:Home kitchen details June 2023 - corner by kitchen sink with filtered water and towels.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Home_kitchen_details_June_2023_-_corner_by_kitchen_sink_with_filtered_water_and_towels.jpg/960px-Home_kitchen_details_June_2023_-_corner_by_kitchen_sink_with_filtered_water_and_towels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Home_kitchen_details_June_2023_-_corner_by_kitchen_sink_with_filtered_water_and_towels.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Infrogmation of New Orleans",
+   "file": "pt-kitchen-window.jpg",
+   "sha256": "f8eda052e9e87489c92e72d3a300a4fff0935eabcf581e0291ed73b75fe834dd",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.6,
+     0.08,
+     0.22,
+     0.34
+    ],
+    "place": "kitchen-window",
+    "kind": "kitchen"
+   }
+  },
+  "tp-dark-tiles": {
+   "title": "File:Toilet paper orientation under.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Toilet_paper_orientation_under.jpg/960px-Toilet_paper_orientation_under.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_paper_orientation_under.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Elya",
+   "file": "tp-dark-tiles.jpg",
+   "sha256": "9a273675d4ec385c090a97698360a11eb7b6d6bbaa9e2886050d888d21212ede",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.25,
+     0.26,
+     0.51,
+     0.66
+    ],
+    "place": "bath-dark-tiles",
+    "kind": "bathroom"
+   }
+  },
+  "tp-wood-holder": {
+   "title": "File:2235714275 Toilet paper.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/2235714275_Toilet_paper.jpg/960px-2235714275_Toilet_paper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2235714275_Toilet_paper.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "vagawi from Australia",
+   "file": "tp-wood-holder.jpg",
+   "sha256": "37ee1a34e2d16b0f7fc252a328b7ba5ef986b80a160367da7517dfcdc8944aef",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.29,
+     0.15,
+     0.52,
+     0.81
+    ],
+    "place": "bath-wood-holder",
+    "kind": "bathroom"
+   }
+  },
+  "pt-under-cabinet": {
+   "title": "File:Kitchen Pi (20161122 184510 HDR).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Kitchen_Pi_%2820161122_184510_HDR%29.jpg/960px-Kitchen_Pi_%2820161122_184510_HDR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kitchen_Pi_(20161122_184510_HDR).jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "trekkyandy",
+   "file": "pt-under-cabinet.jpg",
+   "sha256": "a45535e3cf65f258a7468d00d81306ccfbaf60f59741f6cae0c373033c434d5c",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.53,
+     0.42,
+     0.18,
+     0.16
+    ],
+    "place": "kitchen-cabinet",
+    "kind": "kitchen"
+   }
+  },
+  "tp-tank": {
+   "title": "File:Bathroom (16995650680).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Bathroom_%2816995650680%29.jpg/960px-Bathroom_%2816995650680%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bathroom_(16995650680).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Dean Hochman from Overland Park, Kansas, U.S.",
+   "file": "tp-tank.jpg",
+   "sha256": "1b305156e9b93394ad50b14fd7369b6ecb98ebff3cc0d11be24f33b9a4515ae5",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.43,
+     0.1,
+     0.36,
+     0.56
+    ],
+    "place": "bath-tank",
+    "kind": "bathroom"
+   }
+  },
+  "pt-restroom-open": {
+   "title": "File:Exposed! Kimberly Clark Professional.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Exposed%21_Kimberly_Clark_Professional.jpg/960px-Exposed%21_Kimberly_Clark_Professional.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Exposed!_Kimberly_Clark_Professional.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "nickgraywfu",
+   "file": "pt-restroom-open.jpg",
+   "sha256": "d9ab14dd59c799212ae9ec37632c9740f223ca6562496319f3765d1a7251c974",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.25,
+     0.22,
+     0.46,
+     0.56
+    ],
+    "place": "restroom-open",
+    "kind": "public restroom"
+   }
+  },
+  "pt-restroom-brown": {
+   "title": "File:Elektrischer Handtuchspender.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Elektrischer_Handtuchspender.JPG/960px-Elektrischer_Handtuchspender.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Elektrischer_Handtuchspender.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "4028mdk09",
+   "file": "pt-restroom-brown.jpg",
+   "sha256": "775ec2c5af19618c1ffce88af837cc841043ca08d89b2ce29d055ae5beceab4a",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.32,
+     0.62,
+     0.43,
+     0.36
+    ],
+    "place": "restroom-brown",
+    "kind": "public restroom"
+   }
+  },
+  "tp-dark-tiles-again": {
+   "title": "File:Toilet paper orientation over.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Toilet_paper_orientation_over.jpg/960px-Toilet_paper_orientation_over.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_paper_orientation_over.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Elya",
+   "file": "tp-dark-tiles-again.jpg",
+   "sha256": "7ca5faa0485ffcab2c60cb27b2e5d4f7d9b4f6c65eaa9b9fa39288556e8d869a",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.24,
+     0.27,
+     0.53,
+     0.56
+    ],
+    "place": "bath-dark-tiles",
+    "kind": "bathroom"
+   }
+  },
+  "pt-restroom-elite": {
+   "title": "File:Elite by Nampak Tissue.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Elite_by_Nampak_Tissue.jpg/960px-Elite_by_Nampak_Tissue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Elite_by_Nampak_Tissue.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "nickgraywfu",
+   "file": "pt-restroom-elite.jpg",
+   "sha256": "46ac16c45dd628c7118dd928dab820cd14206a89a53e3fb95d21d638e35e242d",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.35,
+     0.7,
+     0.29,
+     0.26
+    ],
+    "place": "restroom-elite",
+    "kind": "public restroom"
+   }
+  },
+  "tp-brown-tiles": {
+   "title": "File:Hotel Room Toilet Paper Roll Folded (42016671980).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Hotel_Room_Toilet_Paper_Roll_Folded_%2842016671980%29.jpg/960px-Hotel_Room_Toilet_Paper_Roll_Folded_%2842016671980%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Room_Toilet_Paper_Roll_Folded_(42016671980).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "file": "tp-brown-tiles.jpg",
+   "sha256": "a21b372ba856f8612c2dbec85eb0a05c1962a9a1ec11be1f9d43ea0f3e045e98",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.12,
+     0.14,
+     0.62,
+     0.78
+    ],
+    "place": "bath-brown-tiles",
+    "kind": "bathroom"
+   }
+  },
+  "tp-covered": {
+   "title": "File:Toilet paper mit Halterung aus Metall.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Toilet_paper_mit_Halterung_aus_Metall.jpg/960px-Toilet_paper_mit_Halterung_aus_Metall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_paper_mit_Halterung_aus_Metall.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Usien",
+   "file": "tp-covered.jpg",
+   "sha256": "1cb3522cadaa699f75e7fabed26027a58c4551fc010d1afd6a16bcdbf4a36131",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.18,
+     0.35,
+     0.6,
+     0.55
+    ],
+    "place": "bath-covered",
+    "kind": "bathroom"
+   }
+  },
+  "pt-restroom-blue": {
+   "title": "File:Georgia Pacific Max 3000.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Georgia_Pacific_Max_3000.jpg/960px-Georgia_Pacific_Max_3000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Georgia_Pacific_Max_3000.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "nickgraywfu",
+   "file": "pt-restroom-blue.jpg",
+   "sha256": "be5d178a6c06c126a81e0c0b3f41f93a238c987dea771cf08d754ae45ce7ee0d",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.29,
+     0.65,
+     0.33,
+     0.31
+    ],
+    "place": "restroom-blue",
+    "kind": "public restroom"
+   }
+  },
+  "tp-chrome": {
+   "title": "File:Toilet roll positions.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Toilet_roll_positions.jpg/960px-Toilet_roll_positions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_roll_positions.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "S.J. de Waard",
+   "file": "tp-chrome.jpg",
+   "sha256": "4a505d4eb1c565ffdf715a34451f3ee884b6cb2575b7261f076fb34958a3e3dc",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.24,
+     0.33,
+     0.53,
+     0.62
+    ],
+    "place": "bath-chrome",
+    "kind": "bathroom"
+   }
+  },
+  "tp-recessed": {
+   "title": "File:Gulfstream G600, EBACE 2018, Le Grand-Saconnex (BL7C0697).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gulfstream_G600%2C_EBACE_2018%2C_Le_Grand-Saconnex_%28BL7C0697%29.jpg/960px-Gulfstream_G600%2C_EBACE_2018%2C_Le_Grand-Saconnex_%28BL7C0697%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gulfstream_G600,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0697).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Matti Blume",
+   "file": "tp-recessed.jpg",
+   "sha256": "cf06488b47f9aebd189e3eecb09e23c573c40bbfd99cd74b2d712af599b5fbed",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.28,
+     0.37,
+     0.47,
+     0.29
+    ],
+    "place": "bath-recessed",
+    "kind": "bathroom"
+   }
+  },
+  "pt-restroom-tiles": {
+   "title": "File:Brazilian Paper Towel Dispenser.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Brazilian_Paper_Towel_Dispenser.jpg/960px-Brazilian_Paper_Towel_Dispenser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Brazilian_Paper_Towel_Dispenser.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "nickgraywfu",
+   "file": "pt-restroom-tiles.jpg",
+   "sha256": "8d1ef3d6fb236e4273c4a2a6c78bf0a9d8f52b89bed4dab4f35b03f39539a089",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.44,
+     0.69,
+     0.25,
+     0.28
+    ],
+    "place": "restroom-tiles",
+    "kind": "public restroom"
+   }
+  },
+  "tp-over-under": {
+   "title": "File:Toilet paper orientation over-under.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Toilet_paper_orientation_over-under.jpg/960px-Toilet_paper_orientation_over-under.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_paper_orientation_over-under.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Elya",
+   "file": "tp-over-under.jpg",
+   "sha256": "c34d5e69a26a2accd17a866bf7fe497edcb900a69800f1fcc851788cea833205",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.03,
+     0.27,
+     0.43,
+     0.65
+    ],
+    "place": "bath-over-under",
+    "kind": "bathroom"
+   }
+  },
+  "tp-door": {
+   "title": "File:Toilet paper and holder on the door.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Toilet_paper_and_holder_on_the_door.jpg/960px-Toilet_paper_and_holder_on_the_door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toilet_paper_and_holder_on_the_door.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "klm",
+   "file": "tp-door.jpg",
+   "sha256": "e3f717ab41de79c831258b1f369cf8dd2e50e8de656d40f6c075145309a3bfe5",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.29,
+     0.34,
+     0.17,
+     0.18
+    ],
+    "place": "bath-door",
+    "kind": "bathroom"
+   }
+  },
+  "pt-office": {
+   "title": "File:Bed Bath & Beyond Miracle Marketplace is Closed - Desk.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bed_Bath_%26_Beyond_Miracle_Marketplace_is_Closed_-_Desk.jpg/960px-Bed_Bath_%26_Beyond_Miracle_Marketplace_is_Closed_-_Desk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bed_Bath_%26_Beyond_Miracle_Marketplace_is_Closed_-_Desk.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Phillip Pessar",
+   "file": "pt-office.jpg",
+   "sha256": "bb9b817c5ace5c55afaa8247e9605126659f5a1e4139fbcec524eb1e4ab2d9cb",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.76,
+     0.15,
+     0.12,
+     0.23
+    ],
+    "place": "office",
+    "kind": "office"
+   }
+  },
+  "tp-double": {
+   "title": "File:Lockable Toilet paper holder (5161380998).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Lockable_Toilet_paper_holder_%285161380998%29.jpg/960px-Lockable_Toilet_paper_holder_%285161380998%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lockable_Toilet_paper_holder_(5161380998).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "SuSanA Secretariat",
+   "file": "tp-double.jpg",
+   "sha256": "3538ca6f3587bcec51a5f2eb086433b4c7b7e0d74fec375ce0bf97a294628142",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.21,
+     0.35,
+     0.3,
+     0.33
+    ],
+    "place": "bath-double",
+    "kind": "bathroom"
+   }
+  },
+  "pt-lab": {
+   "title": "File:Chemistry-lab.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Chemistry-lab.JPG/960px-Chemistry-lab.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chemistry-lab.JPG",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "ТимофейЛееСуда",
+   "file": "pt-lab.jpg",
+   "sha256": "a31231ce117c346df20c26bf62fa8e677b0b2b95dd18a5f697956423eb509b58",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.71,
+     0.62,
+     0.13,
+     0.31
+    ],
+    "place": "lab",
+    "kind": "lab"
+   }
+  },
+  "tp-jumbo": {
+   "title": "File:Big Toilet Paper Roll 20170101.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Big_Toilet_Paper_Roll_20170101.jpg/960px-Big_Toilet_Paper_Roll_20170101.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Big_Toilet_Paper_Roll_20170101.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "円周率３パーセント (Enshuritsu 3 percent)",
+   "file": "tp-jumbo.jpg",
+   "sha256": "50c0f30189f406fef20e9343593b26dac948b610214658c6bbd805c1fce65c66",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.21,
+     0.17,
+     0.52,
+     0.55
+    ],
+    "place": "bath-jumbo",
+    "kind": "public restroom"
+   }
+  },
+  "tp-stall": {
+   "title": "File:Chained rolls of toilet paper at MBTA Sullivan station bathrooms.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Chained_rolls_of_toilet_paper_at_MBTA_Sullivan_station_bathrooms.jpg/960px-Chained_rolls_of_toilet_paper_at_MBTA_Sullivan_station_bathrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chained_rolls_of_toilet_paper_at_MBTA_Sullivan_station_bathrooms.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "4300streetcar",
+   "file": "tp-stall.jpg",
+   "sha256": "bf167c8d700a6620c63b246ec8d87f310184fcdb8838e7a8b1ef96b3ea90b0c8",
+   "teacher": {
+    "object": "toilet paper",
+    "box": [
+     0.25,
+     0.27,
+     0.3,
+     0.33
+    ],
+    "place": "restroom-stall",
+    "kind": "public restroom"
+   }
+  },
+  "pt-patio": {
+   "title": "File:BBQ Jam Party in Arabi Louisiana Oct 2018 - Bari horn at table.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/BBQ_Jam_Party_in_Arabi_Louisiana_Oct_2018_-_Bari_horn_at_table.jpg/960px-BBQ_Jam_Party_in_Arabi_Louisiana_Oct_2018_-_Bari_horn_at_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BBQ_Jam_Party_in_Arabi_Louisiana_Oct_2018_-_Bari_horn_at_table.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Infrogmation of New Orleans",
+   "file": "pt-patio.jpg",
+   "sha256": "64636360c187b50418e9eb8e57c2ed492749e265e8e0a246fa67f16600fdcfea",
+   "teacher": {
+    "object": "paper towels",
+    "box": [
+     0.0,
+     0.77,
+     0.28,
+     0.2
+    ],
+    "place": "patio",
+    "kind": "patio"
+   }
+  },
+  "stapler-1": {
+   "title": "File:Faded Glory (19553374914).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Faded_Glory_%2819553374914%29.jpg/960px-Faded_Glory_%2819553374914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Faded_Glory_(19553374914).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Mike McCune from Portland",
+   "file": "stapler-1.jpg",
+   "sha256": "e45ddd367b2a4770c64ad00d338249b3dd00d3e0348e1a9e5cd56256f3f17047",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-2": {
+   "title": "File:2017 Zszywacz biurowy.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2017_Zszywacz_biurowy.jpg/960px-2017_Zszywacz_biurowy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Zszywacz_biurowy.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Jacek Halicki",
+   "file": "stapler-2.jpg",
+   "sha256": "e44d1a8bdfb224528969f1631ad7a44cb05d88f9865485d1d33870fd44865780",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-3": {
+   "title": "File:Desk Stapler (54123920024).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Desk_Stapler_%2854123920024%29.jpg/960px-Desk_Stapler_%2854123920024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Desk_Stapler_(54123920024).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Tony Webster",
+   "file": "stapler-3.jpg",
+   "sha256": "058567f8a392e36fdc9bbe53492a2910dba8b0dc3bc0d58a3d744e6c10c4c122",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-4": {
+   "title": "File:A green stapler.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/A_green_stapler.jpg/960px-A_green_stapler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_green_stapler.jpg",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Jiafei Slay Queen",
+   "file": "stapler-4.jpg",
+   "sha256": "f674318bb6aad9d5619a54a82308d8629d6a7e67eabc36a4649ac3018af97bf9",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-5": {
+   "title": "File:BostitchStapler Side.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/BostitchStapler_Side.jpg/960px-BostitchStapler_Side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BostitchStapler_Side.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Xynorath",
+   "file": "stapler-5.jpg",
+   "sha256": "f742b214dcbd759ee2ff5bc3ff1b34af4ad701165b741542c7be5d590bf161c9",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-6": {
+   "title": "File:Häftapparat Seco.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/H%C3%A4ftapparat_Seco.jpg/960px-H%C3%A4ftapparat_Seco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:H%C3%A4ftapparat_Seco.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Unknown authorUnknown author",
+   "file": "stapler-6.jpg",
+   "sha256": "25f34a26cb459b3e2590466f7561ddfc8e091ddd80280c9466b3095c9d31a86d",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-7": {
+   "title": "File:2011-365-306 Staplers On Parade (6306848469).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2011-365-306_Staplers_On_Parade_%286306848469%29.jpg/960px-2011-365-306_Staplers_On_Parade_%286306848469%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2011-365-306_Staplers_On_Parade_(6306848469).jpg",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "cogdogblog",
+   "file": "stapler-7.jpg",
+   "sha256": "744af38fec526e134ad80d78881b1152a17e6060bb8851ac76f33d718833cee2",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "stapler-8": {
+   "title": "File:1970s stapler Rapid 2 by Isabergs Verkstad AB Hestra Sweden.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/1970s_stapler_Rapid_2_by_Isabergs_Verkstad_AB_Hestra_Sweden.jpg/960px-1970s_stapler_Rapid_2_by_Isabergs_Verkstad_AB_Hestra_Sweden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:1970s_stapler_Rapid_2_by_Isabergs_Verkstad_AB_Hestra_Sweden.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "R. Henrik Nilsson",
+   "file": "stapler-8.jpg",
+   "sha256": "256df474066e31dc9409379989397072a86636f8b7b1d87a89f41efc302bc002",
+   "teacher": {
+    "object": "stapler",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-1": {
+   "title": "File:A mug with Ogham letters - Tasse mit Ogham-Zeichen.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/A_mug_with_Ogham_letters_-_Tasse_mit_Ogham-Zeichen.jpg/960px-A_mug_with_Ogham_letters_-_Tasse_mit_Ogham-Zeichen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_mug_with_Ogham_letters_-_Tasse_mit_Ogham-Zeichen.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Runologe",
+   "file": "mug-1.jpg",
+   "sha256": "dab78d677d0b87e3387a7729090f45cddf5ed9d886481b84afeccd5076eb0cd2",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-2": {
+   "title": "File:Back view of a Carr Workplaces mug.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Back_view_of_a_Carr_Workplaces_mug.jpg/960px-Back_view_of_a_Carr_Workplaces_mug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Back_view_of_a_Carr_Workplaces_mug.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Ser Amantio di Nicolao",
+   "file": "mug-2.jpg",
+   "sha256": "f0141d9cd467ae0c2e2179e71e8287d724eb4b6f5393b9b93d89d675ccf9b764",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-3": {
+   "title": "File:3coinsのマグカップ - 1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/3coins%E3%81%AE%E3%83%9E%E3%82%B0%E3%82%AB%E3%83%83%E3%83%97_-_1.jpg/960px-3coins%E3%81%AE%E3%83%9E%E3%82%B0%E3%82%AB%E3%83%83%E3%83%97_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:3coins%E3%81%AE%E3%83%9E%E3%82%B0%E3%82%AB%E3%83%83%E3%83%97_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Kyu3a",
+   "file": "mug-3.jpg",
+   "sha256": "8dd8938fc1927537a6eb4f7b593f7aae3d88af3bd65db7a8ef725552eacbf374",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-4": {
+   "title": "File:A mug with the runes of a page of the Codex Runicus - Tasse mit Runen einer Seite des Codex Runicus.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/A_mug_with_the_runes_of_a_page_of_the_Codex_Runicus_-_Tasse_mit_Runen_einer_Seite_des_Codex_Runicus.jpg/960px-A_mug_with_the_runes_of_a_page_of_the_Codex_Runicus_-_Tasse_mit_Runen_einer_Seite_des_Codex_Runicus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_mug_with_the_runes_of_a_page_of_the_Codex_Runicus_-_Tasse_mit_Runen_einer_Seite_des_Codex_Runicus.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Runologe",
+   "file": "mug-4.jpg",
+   "sha256": "61e3900055e81b64867948c4d701e16c93328b85befe0147a6e31bc807599607",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-5": {
+   "title": "File:Cană promoțională cu mesajul „Plant more, worry less” – Brand Store USVT, Timișoara.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Can%C4%83_promo%C8%9Bional%C4%83_cu_mesajul_%E2%80%9EPlant_more%2C_worry_less%E2%80%9D_%E2%80%93_Brand_Store_USVT%2C_Timi%C8%99oara.jpg/960px-Can%C4%83_promo%C8%9Bional%C4%83_cu_mesajul_%E2%80%9EPlant_more%2C_worry_less%E2%80%9D_%E2%80%93_Brand_Store_USVT%2C_Timi%C8%99oara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Can%C4%83_promo%C8%9Bional%C4%83_cu_mesajul_%E2%80%9EPlant_more,_worry_less%E2%80%9D_%E2%80%93_Brand_Store_USVT,_Timi%C8%99oara.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Clement Lupu",
+   "file": "mug-5.jpg",
+   "sha256": "ed3b4ea6959830e813428c03b1d918ac6e261c9d83076cf455303f645ebd84fc",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-6": {
+   "title": "File:Cafè al meu escriptori.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Caf%C3%A8_al_meu_escriptori.jpg/960px-Caf%C3%A8_al_meu_escriptori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A8_al_meu_escriptori.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ratosa5",
+   "file": "mug-6.jpg",
+   "sha256": "79bbab0b0b8e2e26de5d403d8bfe72237d58a654979af6e3a111daa9b079e21b",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-7": {
+   "title": "File:A mug.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/A_mug.jpg/960px-A_mug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_mug.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Taoheedah",
+   "file": "mug-7.jpg",
+   "sha256": "fa3d7bba80af642e18af944048e7b8d40a7b7098e1b25616c05b1828ed2ab78f",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "mug-8": {
+   "title": "File:2021-02-14 12-37-51 ILCE-7C DSC02877 DxO (51014283441).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2021-02-14_12-37-51_ILCE-7C_DSC02877_DxO_%2851014283441%29.jpg/960px-2021-02-14_12-37-51_ILCE-7C_DSC02877_DxO_%2851014283441%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2021-02-14_12-37-51_ILCE-7C_DSC02877_DxO_(51014283441).jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Miguel Discart from Bruxelles, Belgique",
+   "file": "mug-8.jpg",
+   "sha256": "d31ecf613632dcb09da0fa4e37dcbdb57c61ee62caae3140858a11f9b91beb76",
+   "teacher": {
+    "object": "mug",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-1": {
+   "title": "File:Hammer Tool Home Fix Wooden Edited 2020 (49913161228).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Hammer_Tool_Home_Fix_Wooden_Edited_2020_%2849913161228%29.jpg/960px-Hammer_Tool_Home_Fix_Wooden_Edited_2020_%2849913161228%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hammer_Tool_Home_Fix_Wooden_Edited_2020_(49913161228).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Tool Dude8mm",
+   "file": "claw-hammer-1.jpg",
+   "sha256": "31e17e94b52eca4e014918b8009d5f41f5cb1f9c5285cf4c454ce987b6647e0d",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-2": {
+   "title": "File:Carpenter's hammer.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carpenter%27s_hammer.JPG/960px-Carpenter%27s_hammer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carpenter%27s_hammer.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Kszapsza",
+   "file": "claw-hammer-2.jpg",
+   "sha256": "9a85bed6d98e79f9d629b8eecea5b1c437f76ec5536ae4d811ec94ecccb7b636",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-3": {
+   "title": "File:Hammer and nails.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hammer_and_nails.jpg/960px-Hammer_and_nails.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hammer_and_nails.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Santeri Viinamäki",
+   "file": "claw-hammer-3.jpg",
+   "sha256": "ec36c00539c011a30ae885306e8971282973025269fa10ff95277e96db1a9aac",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-4": {
+   "title": "File:Claw hammer-1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Claw_hammer-1.jpg/960px-Claw_hammer-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Claw_hammer-1.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Shakespeare at en.wikipedia",
+   "file": "claw-hammer-4.jpg",
+   "sha256": "450dc38f0ee4b119a6bf802ba96a8d59d39264831cc1bd1b0ff1accebba7fb34",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-5": {
+   "title": "File:Claw-hammer.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Claw-hammer.jpg/960px-Claw-hammer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
+   "license": "Public domain",
+   "license_url": null,
+   "artist": "Evan-Amos",
+   "file": "claw-hammer-5.jpg",
+   "sha256": "aa70f38c4173ddf4f28d453c311445ae838b52c2aef9517c52986947b5bb06db",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-6": {
+   "title": "File:Hammer Time (49790892297).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Hammer_Time_%2849790892297%29.jpg/960px-Hammer_Time_%2849790892297%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hammer_Time_(49790892297).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Ajay Suresh from New York, NY, USA",
+   "file": "claw-hammer-6.jpg",
+   "sha256": "db0b2f34034e6c641f8d3a760455fc203fb4bc835ed0de52983a8d899b995f3f",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-7": {
+   "title": "File:Hammer.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Hammer.JPG/960px-Hammer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hammer.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Tjcase2",
+   "file": "claw-hammer-7.jpg",
+   "sha256": "5661cb39e89910c96746534c67062b4ab1d6bf231e2def92d4a128740dc1fa1f",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "claw-hammer-8": {
+   "title": "File:Hultafors HHSH 16.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Hultafors_HHSH_16.JPG/960px-Hultafors_HHSH_16.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hultafors_HHSH_16.JPG",
+   "license": "Public domain",
+   "license_url": null,
+   "artist": "Dmitry G",
+   "file": "claw-hammer-8.jpg",
+   "sha256": "32d81b6b6e261990a4adbffb2e945142d51198b8296afd460717d936ddb4fb25",
+   "teacher": {
+    "object": "claw hammer",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "scissors-1": {
+   "title": "File:13-01-02-inventur-wmde-blitz-42.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/13-01-02-inventur-wmde-blitz-42.jpg/960px-13-01-02-inventur-wmde-blitz-42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:13-01-02-inventur-wmde-blitz-42.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Ralf Roletschek (talk) - Infos über Fahrräder auf fahrradmonteur.de",
+   "file": "scissors-1.jpg",
+   "sha256": "5087b79bbb8c8a7e6c2c48a18bd3e1bce83329952930f69b804b547b869aec0c",
+   "teacher": {
+    "object": "scissors",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "scissors-2": {
+   "title": "File:.Schere.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/.Schere.jpg/960px-.Schere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:.Schere.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Brützlschnätz",
+   "file": "scissors-2.jpg",
+   "sha256": "698d466a8d148fc589329f7b6dcbf05f1e53769908e8ae0c5b9dde83e6e60a43",
+   "teacher": {
+    "object": "scissors",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "scissors-3": {
+   "title": "File:2020 pair of Westcott scissors stainless steel.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/2020_pair_of_Westcott_scissors_stainless_steel.jpg/960px-2020_pair_of_Westcott_scissors_stainless_steel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_pair_of_Westcott_scissors_stainless_steel.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "R. Henrik Nilsson",
+   "file": "scissors-3.jpg",
+   "sha256": "4bdcce08ad53bba5ac8a4260e8e1f37d3036c4f72e4e9fd739e1e00c37390041",
+   "teacher": {
+    "object": "scissors",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "scissors-4": {
+   "title": "File:2014-365-23 Tooling (12113881144).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/2014-365-23_Tooling_%2812113881144%29.jpg/960px-2014-365-23_Tooling_%2812113881144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-365-23_Tooling_(12113881144).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "cogdogblog",
+   "file": "scissors-4.jpg",
+   "sha256": "ab2e9a0fc18ac9d52d60dd1ad8304522612a1369ce82481942ae0ab18fca7e67",
+   "teacher": {
+    "object": "scissors",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "electric-kettle-1": {
+   "title": "File:Electric kettle (LRM 20200521 132339-hdr).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Electric_kettle_%28LRM_20200521_132339-hdr%29.jpg/960px-Electric_kettle_%28LRM_20200521_132339-hdr%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Electric_kettle_(LRM_20200521_132339-hdr).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+   "artist": "Matti Blume",
+   "file": "electric-kettle-1.jpg",
+   "sha256": "a3638a13871a1e4b69a7bafd9a92f002af3322fbc2f82bb6edcbeee3567d96b6",
+   "teacher": {
+    "object": "electric kettle",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "electric-kettle-2": {
+   "title": "File:2023 Czajnik elektryczny Bosch (1).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2023_Czajnik_elektryczny_Bosch_%281%29.jpg/960px-2023_Czajnik_elektryczny_Bosch_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_Bosch_(1).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Jacek Halicki",
+   "file": "electric-kettle-2.jpg",
+   "sha256": "b77c2e7e99550197040c0502d742553b08bbf496421626dd70b276725f914dbf",
+   "teacher": {
+    "object": "electric kettle",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "electric-kettle-3": {
+   "title": "File:At Tenerife 2023 729.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/At_Tenerife_2023_729.jpg/960px-At_Tenerife_2023_729.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2023_729.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+   "file": "electric-kettle-3.jpg",
+   "sha256": "a2beb16d076909eb0393ab2816950fefbf46579ec27a11746a52081fe07a0043",
+   "teacher": {
+    "object": "electric kettle",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "electric-kettle-4": {
+   "title": "File:2023 Czajnik elektryczny N'OVEEN.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2023_Czajnik_elektryczny_N%27OVEEN.jpg/960px-2023_Czajnik_elektryczny_N%27OVEEN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N%27OVEEN.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Jacek Halicki",
+   "file": "electric-kettle-4.jpg",
+   "sha256": "3f2f05ced31cbb175862eb546cc763d1fc7780fe9bad3ad65c0b7c084f1fdc95",
+   "teacher": {
+    "object": "electric kettle",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "padlock-1": {
+   "title": "File:Bügelschloss Profi 116.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/B%C3%BCgelschloss_Profi_116.jpg/960px-B%C3%BCgelschloss_Profi_116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%BCgelschloss_Profi_116.jpg",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Talisker76",
+   "file": "padlock-1.jpg",
+   "sha256": "23478f9769fbd2474171d1f6b5136401a76fd168e496e92ff6ca132fd5a1e975",
+   "teacher": {
+    "object": "padlock",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "padlock-2": {
+   "title": "File:Burgwaechter Schloss mit Schluessel.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Burgwaechter_Schloss_mit_Schluessel.JPG/960px-Burgwaechter_Schloss_mit_Schluessel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Burgwaechter_Schloss_mit_Schluessel.JPG",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "artist": "Sebastian Hartlaub",
+   "file": "padlock-2.jpg",
+   "sha256": "9ee3d181def4537fe254c0891424ba8a6f40e231a18f8c29e63512bac824def2",
+   "teacher": {
+    "object": "padlock",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "padlock-3": {
+   "title": "File:A Padlock.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/A_Padlock.jpg/960px-A_Padlock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Padlock.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Kid Keen 47",
+   "file": "padlock-3.jpg",
+   "sha256": "ee247f39840f1a912ea6ca5efb27bdcf94c7d409b98be5ca435d8ebc5a2e6f1c",
+   "teacher": {
+    "object": "padlock",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  },
+  "padlock-4": {
+   "title": "File:A padlock.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/A_padlock.jpg/960px-A_padlock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_padlock.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Taoheedah",
+   "file": "padlock-4.jpg",
+   "sha256": "067d9423e31faad5c0718a15004018e4b1a793a62939539b12b43d00cd1a94b6",
+   "teacher": {
+    "object": "padlock",
+    "box": [
+     0.05,
+     0.05,
+     0.9,
+     0.9
+    ],
+    "place": null,
+    "kind": null
+   }
+  }
+ },
+ "scenarios": {
+  "rolls": {
+   "description": "Look-alike rolls in context: paper towels and toilet paper in kitchens, bathrooms, public restrooms and elsewhere, shown one photo at a time in this order.",
+   "sequence": [
+    "pt-kitchen-window",
+    "tp-dark-tiles",
+    "tp-wood-holder",
+    "pt-under-cabinet",
+    "tp-tank",
+    "pt-restroom-open",
+    "pt-restroom-brown",
+    "tp-dark-tiles-again",
+    "pt-restroom-elite",
+    "tp-brown-tiles",
+    "tp-covered",
+    "pt-restroom-blue",
+    "tp-chrome",
+    "tp-recessed",
+    "pt-restroom-tiles",
+    "tp-over-under",
+    "tp-door",
+    "pt-office",
+    "tp-double",
+    "pt-lab",
+    "tp-jumbo",
+    "tp-stall",
+    "pt-patio"
+   ]
+  },
+  "categories": {
+   "description": "Unrelated kinds of thing photographed alone: three are taught as they come, interleaved; three are never taught before they appear, to measure what the learner does with something new.",
+   "taught": [
+    "stapler",
+    "mug",
+    "claw hammer"
+   ],
+   "untaught": [
+    "scissors",
+    "electric kettle",
+    "padlock"
+   ],
+   "order": {
+    "stapler": [
+     "stapler-1",
+     "stapler-2",
+     "stapler-3",
+     "stapler-4",
+     "stapler-5",
+     "stapler-6",
+     "stapler-7",
+     "stapler-8"
+    ],
+    "mug": [
+     "mug-1",
+     "mug-2",
+     "mug-3",
+     "mug-4",
+     "mug-5",
+     "mug-6",
+     "mug-7",
+     "mug-8"
+    ],
+    "claw hammer": [
+     "claw-hammer-1",
+     "claw-hammer-2",
+     "claw-hammer-3",
+     "claw-hammer-4",
+     "claw-hammer-5",
+     "claw-hammer-6",
+     "claw-hammer-7",
+     "claw-hammer-8"
+    ],
+    "scissors": [
+     "scissors-1",
+     "scissors-2",
+     "scissors-3",
+     "scissors-4"
+    ],
+    "electric kettle": [
+     "electric-kettle-1",
+     "electric-kettle-2",
+     "electric-kettle-3",
+     "electric-kettle-4"
+    ],
+    "padlock": [
+     "padlock-1",
+     "padlock-2",
+     "padlock-3",
+     "padlock-4"
+    ]
+   }
+  }
+ }
+}

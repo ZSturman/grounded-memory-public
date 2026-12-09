@@ -27,13 +27,16 @@ function Overview() {
           <article>
             <h3>Observe and teach</h3>
             <p>
-              Use a camera or a recording. The live learner observes, asks
-              questions, and revises its beliefs as you teach it. You can start
-              with an unknown place.
+              Show the learner a video. It first asks where it was recorded,
+              then one question at a time about what it does not recognize.
+              More tools appear as you teach.
             </p>
-            <a className="ws-button" href="/capture">
-              Start observing →
+            <a className="ws-button" href="/teach">
+              Teach from a video →
             </a>
+            <p>
+              <a href="/capture">Live camera and full console</a>
+            </p>
           </article>
           <article>
             <h3>Review and test memories</h3>

@@ -120,6 +120,77 @@ def relate(a, b):
     return None
 
 
+def same_thing(target, other):
+    """Whether another outline overlapping this one is probably a part or another outline of it.
+
+    Automatic proposals often outline one object several times (all of it, its top, the hanging
+    end), in either direction. Overlapping outlines are treated as the same thing unless the other
+    clearly encloses this one and is at least four times its size, like a case around what it holds.
+    Only clearly separate things are neighbours; a measured overlap is not a relation between kinds."""
+    if not target or not other:
+        return False
+    ax, ay, aw, ah = target
+    bx, by, bw, bh = other
+    ix = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
+    iy = max(0.0, min(ay + ah, by + bh) - max(ay, by))
+    if ix * iy <= 0:
+        return False
+    target_area, other_area = max(aw * ah, 1e-9), max(bw * bh, 1e-9)
+    encloses = ix * iy >= 0.8 * target_area and other_area >= 4 * target_area
+    return not encloses
+
+
+def image_relations(regions):
+    """Relations between regions of one picture, measured from their boxes, without depth.
+
+    Each region gets `relations`: [{predicate, other, frame}] where `other` is the other region's id.
+    In one picture "above" cannot be told from "on", and "beside" from "in front of"; those
+    distinctions need depth (`relate`, frame "metric") or a teacher. With world extents on both
+    regions, the metric relation is used instead.
+    """
+    boxes = [r.get("bbox") for r in regions]
+    for i, a in enumerate(regions):
+        found = []
+        for j, b in enumerate(regions):
+            if i == j or not boxes[i] or not boxes[j] or a.get("id") == b.get("id"):
+                continue
+            if same_thing(boxes[i], boxes[j]):
+                continue  # a part or another outline of the same thing is not a neighbour
+            if a.get("extent") and b.get("extent"):
+                predicate = relate(a["extent"], b["extent"])
+                if predicate:
+                    found.append(dict(predicate=predicate, other=b["id"], frame="metric"))
+                continue
+            predicate = _image_relation(boxes[i], boxes[j])
+            if predicate:
+                found.append(dict(predicate=predicate, other=b["id"], frame="image"))
+        a["relations"] = found
+    return regions
+
+
+def _image_relation(a, b):
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    ix = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
+    iy = max(0.0, min(ay + ah, by + bh) - max(ay, by))
+    if aw * ah <= 0 or bw * bh <= 0:
+        return None
+    if ix * iy >= 0.8 * aw * ah and aw * ah < 0.6 * bw * bh:
+        return "inside"
+    size = max(ah, bh)
+    if ix >= 0.3 * min(aw, bw) and ay + ah <= by + 0.25 * size and by - (ay + ah) <= 0.5 * size:
+        return "above"
+    if ix >= 0.3 * min(aw, bw) and by + bh <= ay + 0.25 * size and ay - (by + bh) <= 0.5 * size:
+        return "below"
+    gap = max(bx - (ax + aw), ax - (bx + bw))
+    if iy >= 0.3 * min(ah, bh) and gap <= 0.6 * max(aw, bw):
+        return "beside"
+    centre = np.hypot((ax + aw / 2) - (bx + bw / 2), (ay + ah / 2) - (by + bh / 2))
+    if centre <= 0.6 * (np.hypot(aw, ah) + np.hypot(bw, bh)):
+        return "near"
+    return None
+
+
 def relations(located):
     """All pairwise relations among located entities: {entity_id: {"label":..., "extent": {...}}}."""
     found = []

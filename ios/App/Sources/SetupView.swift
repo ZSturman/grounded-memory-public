@@ -64,7 +64,7 @@ struct SetupView: View {
                     Label("\(mac.name) — \(mac.url)", systemImage: "desktopcomputer")
                 }
             }
-            TextField("Or type the Phone address, e.g. 192.0.2.10:3443", text: $app.serverText)
+            TextField("Or type the Phone address, e.g. 10.0.0.43:3443", text: $app.serverText)
                 .keyboardType(.URL)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

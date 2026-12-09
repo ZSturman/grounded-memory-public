@@ -42,6 +42,18 @@ Signed build **0.2.0 (4)** is installed on the physical iPhone 16 Pro Max. Pairi
 
 iPhone Mirroring showed a camera-preview restriction and a black preview. Direct phone inspection of visual framing, recognition, teaching, spoken-output exclusion, accessibility, and deliberate live reconnect behavior still needs acceptance. File delivery and passing software tests do not establish recognition accuracy. See [the current acceptance record](NEXT_STEPS.md#connected-iphone-update--2026-11-11).
 
+## Native phone identity and teaching acceptance
+
+Run this with the app on the physical phone and arrange two similar objects of the same kind, one unrelated object and two rooms. The Mac and phone should share the local network.
+
+1. From the project root, stop any previous `make phone` or `make dev` in its terminal. Start the isolated learner using `GM_DATA_DIR="$PWD/build/phone-identity-qa" make phone`. Expect the Mac and HTTPS phone addresses, a pairing code and a certificate fingerprint. Pin that fingerprint and pair on the iPhone. If iOS refuses to open the installed app, use the signed device build commands above and install in place.
+2. On the phone, select **Start looking**. Check for a usable live preview, pan across the three objects and tap the first similar object. Verify its box or cutout follows the intended crop. Open **Fix outline**, deliberately adjust the mask, and check that the refreshed question uses the corrected crop. Teach its category and keep the unrelated object visible. If it offers a category confirmation, use **Yes** when the category is right.
+3. Show the second object from a different angle. If asked whether it is the same object, choose **No**, then name the shared category. If the app asks you to distinguish two same-name objects, use **Another one of the same kind**. If it only asked about the category, record that outcome so a category confirmation is counted separately. Open **Stop** and wait for **Saved on your Mac**. On the Mac, use **Capture & world learning** or **Teach → What I know** to verify the response, two individuals under one category and a playable saved recording. Check the unrelated object can still be taught or found.
+4. Stop the Mac process with Control-C, run the same `make phone` command with the same `GM_DATA_DIR` and relaunch the phone app. Expect the pairing and saved knowledge to remain. Show the first object in the second room under different light, with the other object also visible. Note which category is recognized and whether an individual is proposed, ambiguous or left open. Check that the second object has its own teaching history and that the unrelated category remains usable.
+5. For a synchronization failure, record the affected step, the displayed phone status, the question text, the expected versus actual object and the relevant Mac HTTP status or episode ID. Check **Upload now** on the home screen if an upload is pending. Keep the outbox intact.
+
+This phase checked the installed app version over the device connection and compiled the generic iOS app. The camera, physical outline interactions and phone-to-Mac synchronization sequence above were not exercised.
+
 ## Safari (fallback)
 
 Use a disposable test scene first. The phone and Mac must share a network without client isolation.

@@ -9,17 +9,32 @@ import numpy as np
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import Field
 
-from .contracts import BeliefRevision, Contract, ObservationEnvelope, TeachingReply, WorldState
+from .contracts import (
+    BeliefRevision,
+    Contract,
+    LearnerSettings,
+    ObservationEnvelope,
+    SettingsChange,
+    TeachingReply,
+    WorldState,
+)
 from .engine import Conflict
 from .sensing import audio_features
 
 
 class EpisodeInput(Contract):
     mode: Literal["live", "recall"] = "live"
+    # Whether a recording shows the learner's own surroundings or somewhere else; unknown if unset.
+    origin: Literal["own", "elsewhere"] | None = None
+
+
+class EpisodeOrigin(Contract):
+    origin: Literal["own", "elsewhere"] | None
 
 
 class EpisodeControl(Contract):
-    action: Literal["pause", "resume", "stop"]
+    # unattended: a recording keeps watching and saves its questions; attended: it waits again.
+    action: Literal["pause", "resume", "stop", "unattended", "attended"]
 
 
 class Playback(Contract):
@@ -34,7 +49,7 @@ def router(engine, memory, dialogue):
 
     @api.post("/episodes")
     def create(body: EpisodeInput):
-        episode = engine.create_episode(mode=body.mode)
+        episode = engine.create_episode(mode=body.mode, origin=body.origin)
         memory.save_session(
             dict(
                 id=episode["id"],
@@ -61,6 +76,26 @@ def router(engine, memory, dialogue):
     @api.get("/world", response_model=WorldState)
     def world(episode_id: str | None = None):
         return engine.state(episode_id)
+
+    @api.post("/episodes/{episode_id}/origin")
+    def origin(episode_id: str, body: EpisodeOrigin):
+        engine.set_origin(episode_id, body.origin)
+        return {"saved": True}
+
+    @api.get("/settings", response_model=LearnerSettings)
+    def settings():
+        return engine.settings()
+
+    @api.put("/settings", response_model=LearnerSettings)
+    def configure(body: SettingsChange):
+        return engine.configure(body)
+
+    @api.get("/knowledge")
+    def knowledge(episode_id: str | None = None):
+        """Places, things, kinds, differences and explanations as taught, with learning progress.
+
+        With an episode, `recap` lists that recording's questions and the teacher's replies."""
+        return engine.knowledge(episode_id)
 
     @api.get("/episodes/{episode_id}/state", response_model=WorldState)
     def state(episode_id: str):
@@ -118,6 +153,61 @@ def router(engine, memory, dialogue):
         engine.touch(question_id)
         return {"saved": True}
 
+    @api.get("/questions/{question_id}/recognition")
+    def recognition(question_id: str):
+        """Why the learner asked (the evidence when it asked), and how it reads the view now."""
+        question = engine.question(question_id)
+        if not question:
+            raise KeyError(question_id)
+        return dict(asked=question["proposition"].get("recognition"), now=engine.recognition_of(question_id))
+
+    @api.get("/interpretations")
+    def interpretations(episode_id: str | None = None):
+        """Proposed readings of the teacher's explanations, awaiting review. None of them teach."""
+        return engine.interpretations(episode_id)
+
+    class Confirmation(Contract):
+        id: str = Field(min_length=1, max_length=200)
+        # Fact id -> what it refers to ("current", "other", "entity:<id>"), or null to keep the proposal's.
+        facts: dict[str, str | None] = Field(default_factory=dict)
+        teacher_id: str = Field(default="local-human", min_length=1, max_length=200)
+
+    @api.post("/interpretations/{interpretation_id}/confirm")
+    def confirm(interpretation_id: str, body: Confirmation):
+        """The teacher's review: confirmed facts become beliefs; the rest stay unconfirmed proposals."""
+        reply = TeachingReply(id=body.id, text="Confirmed reading", teacher_id=body.teacher_id)
+        try:
+            return engine.confirm_interpretation(interpretation_id, body.facts, reply)
+        except Conflict as exc:
+            raise HTTPException(409, str(exc)) from exc
+
+    @api.post("/teachings/{teaching_id}/interpret")
+    async def interpret_teaching(teaching_id: str):
+        """Ask the local language model for a reading of an explanation, as another proposal."""
+        from .repository import get
+
+        with engine.repository.transaction() as db:
+            taught = get(db, "teachings", teaching_id)
+            question = taught and get(db, "questions", taught["question_id"])
+        if not taught:
+            raise KeyError(teaching_id)
+        try:
+            facts = await dialogue.interpret_explanation(taught["text"] or "", question["text"])
+        except Exception as exc:
+            raise HTTPException(503, "Local interpretation unavailable; review the rule-based reading instead") from exc
+        record = engine.add_interpretation(teaching_id, facts, "local-lm:" + dialogue.model)
+        return record or dict(facts=[], reason="Nothing the model proposed quoted your words exactly")
+
+    class SameKind(Contract):
+        target: str
+        reason: str = Field(default="", max_length=2000)
+        teacher_id: str = Field(default="local-human", min_length=1, max_length=200)
+
+    @api.post("/categories/{concept_id}/same_as")
+    def same_kind_as(concept_id: str, body: SameKind):
+        """Two names for one kind of thing. Retracting the belief separates them again."""
+        return engine.same_kind_as(concept_id, body.target, body.teacher_id, body.reason)
+
     @api.post("/beliefs/{belief_id}/revisions")
     def revise(belief_id: str, body: BeliefRevision):
         try:
@@ -129,7 +219,8 @@ def router(engine, memory, dialogue):
     def control(episode_id: str, body: EpisodeControl):
         engine.control(episode_id, body.action)
         session = memory.session(episode_id)
-        session["paused"] = body.action == "pause"
+        if body.action in ("pause", "resume"):
+            session["paused"] = body.action == "pause"
         if body.action == "stop":
             session["status"] = "stopped"
         memory.save_session(session)

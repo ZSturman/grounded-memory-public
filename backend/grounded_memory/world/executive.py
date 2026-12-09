@@ -25,7 +25,14 @@ def assess(episode, now, questions, events, predictions):
     )
     if episode["status"] == "stopped":
         mode, reason, request = "STOPPED", "Observation has ended", None
-    elif vision and now - max(s["received_at"] for s in vision) > STALE_VISION:
+    elif location.get("certainty") == "not_a_place":
+        mode, reason, request = "EXPLORE", "This part of the recording shows no real place", None
+    # A recording plays when its teacher is ready; a pause there is not a lost camera.
+    elif (
+        vision
+        and episode.get("mode", "live") == "live"
+        and now - max(s["received_at"] for s in vision) > STALE_VISION
+    ):
         if now - episode.get("vision_arrived_at", 0) <= STALE_VISION:
             mode, reason = "RECOVER", "Camera frames are arriving but are too dark or blurred to use"
             request = "Uncover the camera, add light, or hold it steadier"

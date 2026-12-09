@@ -4,15 +4,39 @@ import SwiftUI
 @main
 struct GroundedMemoryApp: App {
     @StateObject private var app = AppModel()
+    @StateObject private var learner = LearnerModel()
 
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(app)
+            OnDeviceRoot().environmentObject(app).environmentObject(learner)
         }
     }
 }
 
-private struct RootView: View {
+/// The learner runs on this iPhone. A paired Mac remains available for the full world console:
+/// audio, video replay, SAM outlines and the reviewed collection-to-deployment workflow.
+private struct OnDeviceRoot: View {
+    enum Tab: Hashable { case teach, live, know, loop, mac }
+    @State private var tab = Tab.teach
+    @State private var frame: CGImage?
+
+    var body: some View {
+        TabView(selection: $tab) {
+            TeachView(incoming: $frame)
+                .tabItem { Label("Teach", systemImage: "hand.point.up.left") }.tag(Tab.teach)
+            LiveView { image in frame = image; tab = .teach }
+                .tabItem { Label("Live", systemImage: "camera.viewfinder") }.tag(Tab.live)
+            KnowledgeView()
+                .tabItem { Label("What I know", systemImage: "brain") }.tag(Tab.know)
+            LoopView()
+                .tabItem { Label("Loop", systemImage: "arrow.triangle.2.circlepath") }.tag(Tab.loop)
+            MacRootView()
+                .tabItem { Label("Mac", systemImage: "desktopcomputer") }.tag(Tab.mac)
+        }
+    }
+}
+
+private struct MacRootView: View {
     @EnvironmentObject var app: AppModel
     @State private var capturing: CaptureModel?
     @State private var pending = Recorder.pending()

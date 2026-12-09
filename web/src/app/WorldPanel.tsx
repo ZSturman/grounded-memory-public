@@ -134,6 +134,7 @@ export default function WorldPanel({
       entity_id: entityId ?? null,
       expected_event: expected || null,
       horizon_seconds: horizon,
+      applies_to: "view",
     };
     localStorage.setItem(
       outboxKey,

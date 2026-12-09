@@ -1,19 +1,48 @@
 """Independent worker: pixels -> regions/features. No semantic vocabulary."""
 
 import hashlib
+import os
 from pathlib import Path
 
 import cv2
 import numpy as np
 
+from .photo_discovery import Mask, candidates_from_prompts, choose_masks, photograph_masks, recover_small_masks
+from .proposal_ranking import SIGNATURE_VERSION, PhotoMeasurements, describe, preference_for, ranked
 from .spatial import camera_from, world_extent
 from .vendor.attention_maps import compute_color_saliency, compute_contrast
 
 _encoder = None
 _segmenter = None
+PHOTO_INVENTORY_LIMIT = 12
+WIDE_PHOTO_INVENTORY_LIMIT = 20
 
 
 def features(rgb):
+    vector, encoder, _ = _encode(rgb)
+    return vector, encoder
+
+
+def _foreground_pool(mask, tokens, resized_edge, crop_shape, patch_size):
+    """Map the outline through DINO's resize and center crop, then weight its patch tokens."""
+    height, width = mask.shape
+    scale = resized_edge / min(height, width)
+    resized_height, resized_width = int(height * scale), int(width * scale)
+    crop_height, crop_width = crop_shape
+    left, top = (resized_width - crop_width) // 2, (resized_height - crop_height) // 2
+    x = (np.arange(crop_width, dtype=np.float32) + left + 0.5) * (width / resized_width) - 0.5
+    y = (np.arange(crop_height, dtype=np.float32) + top + 0.5) * (height / resized_height) - 0.5
+    x, y = np.meshgrid(x, y)
+    aligned = cv2.remap(mask.astype(np.float32), x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    weights = cv2.resize(aligned, (crop_width // patch_size, crop_height // patch_size),
+                         interpolation=cv2.INTER_AREA).reshape(-1)
+    if len(weights) != len(tokens) or not weights.any():
+        return None
+    vector = weights @ tokens
+    return (vector / (np.linalg.norm(vector) + 1e-8)).tolist()
+
+
+def _encode(rgb, foreground=None):
     global _encoder
     try:
         import torch
@@ -29,19 +58,24 @@ def features(rgb):
         processor, model, device = _encoder
         with torch.inference_mode():
             inputs = {k: v.to(device) for k, v in processor(images=rgb, return_tensors="pt").items()}
-            v = model(**inputs).last_hidden_state[:, 0].cpu().numpy()[0]
+            hidden = model(**inputs).last_hidden_state[0]
+            v = hidden[0].cpu().numpy()
+            pooled = None
+            if foreground is not None:
+                pooled = _foreground_pool(foreground, hidden[1:].cpu().numpy(), processor.size["shortest_edge"],
+                                          inputs["pixel_values"].shape[-2:], model.config.patch_size)
         revision = getattr(model.config, "_commit_hash", None) or "local"
-        return (v / (np.linalg.norm(v) + 1e-8)).tolist(), "dinov2-small:" + revision
+        return (v / (np.linalg.norm(v) + 1e-8)).tolist(), "dinov2-small:" + revision, pooled
     except (ImportError, OSError, RuntimeError) as e:
         if isinstance(e, RuntimeError) and _encoder is not None and _encoder[2] == "mps":
             _encoder = (_encoder[0], _encoder[1].to("cpu"), "cpu")
-            return features(rgb)
+            return _encode(rgb, foreground)
         # A visible diagnostic fallback; never fabricate model features or object names.
         hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
         v = cv2.calcHist([hsv], [0, 1], None, [16, 8], [0, 180, 0, 256]).flatten()
         return (v / (np.linalg.norm(v) + 1e-8)).tolist(), "color-histogram-v1 (DINO unavailable: " + type(
             e
-        ).__name__ + ")"
+        ).__name__ + ")", None
 
 
 def overlap(a, b):
@@ -103,8 +137,6 @@ def _segment(image):
     global _segmenter
     try:
         # Explicit local checkpoint; no background weight downloads during capture.
-        import os
-
         from sam2.sam2_image_predictor import SAM2ImagePredictor
 
         checkpoint = os.getenv("GM_SAM_CHECKPOINT", "")
@@ -192,26 +224,139 @@ def pick_resize(current, candidates, direction):
     return best
 
 
+# Approximate colour words from fixed perceptual bins (OpenCV HSV, hue 0-180). A colour sensor's
+# vocabulary, not knowledge of things; they let a teacher's "the brown ones" be checked against
+# what was measured.
+ACHROMATIC_SATURATION = 45
+
+
+def colour_words(hsv):
+    """One approximate colour word per pixel (N x 3 HSV array)."""
+    h, s, v = (hsv[:, i].astype(float) for i in range(3))
+    words = np.full(len(hsv), "gray", dtype=object)
+    grey = s < ACHROMATIC_SATURATION
+    words[grey & (v >= 190)] = "white"
+    words[grey & (v < 60)] = "black"
+    colour = ~grey & (v >= 40)
+    words[~grey & (v < 40)] = "black"
+    for name, lo, hi in (("red", 0, 8), ("orange", 8, 20), ("yellow", 20, 33), ("green", 33, 85),
+                         ("blue", 85, 130), ("purple", 130, 150), ("pink", 150, 170), ("red", 170, 181)):
+        words[colour & (h >= lo) & (h < hi)] = name
+    words[colour & (h >= 5) & (h < 30) & (v < 170) & (s >= 60)] = "brown"
+    return words
+
+
+def appearance(crop, mask, frame_area):
+    """Measured look of a region: colour, shape, size and texture, from its pixels and outline.
+
+    Numbers first; the few words (a colour, "elongated", "has an opening") are fixed descriptions of
+    those numbers. Nothing here names or classifies a thing.
+    """
+    region = np.ones(crop.shape[:2], bool) if mask is None else mask.astype(bool)
+    if region.sum() < 30:
+        return None
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)[region]
+    lab = cv2.cvtColor(crop, cv2.COLOR_BGR2LAB)[region].astype(float)
+    words = colour_words(hsv)
+    names, counts = np.unique(words, return_counts=True)
+    order = np.argsort(-counts)
+    share = counts[order] / counts.sum()
+    colour = dict(
+        name=str(names[order[0]]),
+        share=round(float(share[0]), 2),
+        second=str(names[order[1]]) if len(order) > 1 and share[1] >= 0.25 else None,
+        lab=[round(float(lab[:, 0].mean() * 100 / 255), 1), round(float(lab[:, 1].mean() - 128), 1),
+             round(float(lab[:, 2].mean() - 128), 1)],
+        variation=round(float(lab[:, 0].std() * 100 / 255), 1),
+    )
+    binary = region.astype(np.uint8)
+    contours, hierarchy = cv2.findContours(binary, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    outer = [c for c, (*_, parent) in zip(contours, hierarchy[0]) if parent < 0] if hierarchy is not None else []
+    shape = None
+    if outer:
+        main = max(outer, key=cv2.contourArea)
+        area = max(cv2.contourArea(main), 1.0)
+        hull = max(cv2.contourArea(cv2.convexHull(main)), 1.0)
+        perimeter = max(cv2.arcLength(main, True), 1.0)
+        (_, _), (rw, rh), _ = cv2.minAreaRect(main)
+        holes = sum(
+            1
+            for c, (*_, parent) in zip(contours, hierarchy[0])
+            if parent >= 0 and cv2.contourArea(c) > 0.02 * area
+        )
+        shape = dict(
+            elongation=round(float(max(rw, rh) / max(min(rw, rh), 1.0)), 2),
+            solidity=round(float(area / hull), 2),
+            circularity=round(float(min(1.0, 4 * np.pi * area / perimeter**2)), 2),
+            fill=round(float(region.sum() / region.size), 2),
+            holes=int(holes),
+        )
+    gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(gray, 60, 150) > 0
+    texture = dict(
+        edges=round(float(edges[region].mean()), 3),
+        detail=round(float(cv2.Laplacian(gray, cv2.CV_64F)[region].var()), 1),
+    )
+    return dict(
+        method="appearance-v1",
+        colour=colour,
+        shape=shape,
+        size=dict(frame_fraction=round(float(region.sum() / frame_area), 4)),
+        texture=texture,
+    )
+
+
+def describe_appearance(measured):
+    """A few fixed words for measured appearance, for people to read."""
+    if not measured:
+        return []
+    words = []
+    colour = measured.get("colour") or {}
+    if colour.get("name"):
+        words.append(colour["name"] + (" and " + colour["second"] if colour.get("second") else ""))
+    shape = measured.get("shape") or {}
+    if shape.get("elongation", 1) >= 2.5:
+        words.append("elongated")
+    elif shape.get("circularity", 0) >= 0.8:
+        words.append("round")
+    if shape.get("holes"):
+        words.append("has an opening")
+    return words
+
+
 def _region(image, box, mask, score, asset_dir):
     h, w = image.shape[:2]
     x, y, bw, bh = box
     crop = image[y : y + bh, x : x + bw]
+    outline = mask[y : y + bh, x : x + bw] if mask is not None else None
     rgba = cv2.cvtColor(crop, cv2.COLOR_BGR2BGRA)
     if mask is not None:
-        rgba[:, :, 3] = (mask[y : y + bh, x : x + bw] * 255).astype(np.uint8)
-    key = hashlib.sha256(crop.tobytes()).hexdigest() + ".png"
+        rgba[:, :, 3] = (outline * 255).astype(np.uint8)
+    # Two outlines of the same rectangle can have different alpha and measured appearance.
+    content = hashlib.sha256(np.asarray(rgba.shape, dtype=np.int32).tobytes())
+    content.update(rgba.tobytes())
+    key = content.hexdigest() + ".png"
     path = Path(asset_dir) / key
     if not path.exists():
         cv2.imwrite(str(path), rgba)
-    vector, encoder = features(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
+    rgb = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)
+    pooled = None
+    if outline is not None and outline.any() and os.getenv("GM_OBJECT_FEATURES") == "foreground":
+        vector, encoder, pooled = _encode(rgb, outline)
+    else:
+        vector, encoder = features(rgb)
+    measured = appearance(crop, outline, h * w)
     return dict(
         id=key[:16],
         bbox=[x / w, y / h, bw / w, bh / h],
         asset=key,
         salience=score,
         features=vector,
+        **({"foreground_v1": pooled} if pooled is not None else {}),
         encoder=encoder,
         mask=mask is not None,
+        appearance=measured,
+        described=describe_appearance(measured),
     )
 
 
@@ -270,7 +415,180 @@ def world_motion(prior, gray):
     return result
 
 
-def analyze(frame_path, previous_path, asset_dir, geometry=None):
+def photo_proposals(predictor, gray, salience, contours, limit=3, *, trace=None):
+    """Rank complete, distinct SAM masks from a sparse image grid and edge boxes.
+
+    One encoded image serves all prompts. Bound decoder batches so still uploads do not
+    need SAM's full automatic mask generator or another checkpoint.
+    """
+    h, w = gray.shape
+    grid = np.linspace(0.1, 0.9, 5)
+    points = np.array([[[x * w, y * h]] for y in grid for x in grid])
+    candidates = []
+
+    def collect(masks, confidence):
+        for logits, certainty in zip(masks.reshape(-1, h, w), confidence.ravel()):
+            mask = logits > 0
+            if trace:
+                trace("raw", mask)
+            area = int(mask.sum())
+            if certainty < 0.65 or not 0.008 <= area / gray.size <= 0.65:
+                continue
+            stability = np.count_nonzero(logits > 1) / np.count_nonzero(logits > -1)
+            if stability < 0.8:
+                continue
+            x, y, bw, bh = cv2.boundingRect(mask.astype(np.uint8))
+            if min(bw, bh) < 0.04 * min(w, h):
+                continue
+            distance = np.hypot((x + bw / 2) / w - 0.5, (y + bh / 2) / h - 0.5)
+            borders = sum((x <= 2, y <= 2, x + bw >= w - 2, y + bh >= h - 2))
+            score = (
+                0.55 * certainty + 0.2 * stability + 0.15 * salience[mask].mean()
+                + 0.15 * min(1, area / (0.10 * gray.size)) - 0.35 * distance - 0.12 * borders
+            )
+            candidates.append((float(score), (x, y, bw, bh), mask, area))
+            if trace:
+                trace("eligible", mask)
+
+    for start in range(0, len(points), 5):
+        batch = points[start : start + 5]
+        masks, scores, _ = predictor.predict(
+            point_coords=batch, point_labels=np.ones(batch.shape[:2]), return_logits=True
+        )
+        collect(masks, scores)
+    if contours:
+        boxes = np.array([[x, y, x + bw, y + bh] for _, (x, y, bw, bh) in contours])
+        masks, scores, _ = predictor.predict(box=boxes, multimask_output=False, return_logits=True)
+        collect(masks, scores)
+
+    chosen = []
+    for score, box, mask, area in sorted(candidates, key=lambda c: c[0], reverse=True):
+        if any(
+            overlap(box, other_box) > 0
+            and np.count_nonzero(mask & other) / min(area, other_area) >= 0.80
+            for _, other_box, other, other_area in chosen
+        ):
+            continue
+        mask = clean(mask)
+        if mask.any():
+            chosen.append((score, cv2.boundingRect(mask.astype(np.uint8)), mask, int(mask.sum())))
+        if len(chosen) == limit:
+            break
+    return [(score, box, mask) for score, box, mask, _ in chosen]
+
+
+def detector_proposals(predictor, image, model, trace):
+    from .photo_detector import boxes
+
+    detected = boxes(image, model)
+    if not detected:
+        return []
+    masks, _, _ = predictor.predict(box=np.array([box for box, _ in detected]), multimask_output=False)
+    result = []
+    for raw, (_, score) in zip(masks.reshape(-1, *image.shape[:2]), detected):
+        raw = raw.astype(bool)
+        if trace:
+            trace("raw", raw)
+        mask = clean(raw)
+        if not 0.0012 <= mask.mean() <= 0.72:
+            continue
+        if trace:
+            trace("eligible", mask)
+        if all(mask_iou(mask, existing) <= 0.65 for _, _, existing in result):
+            result.append((score, cv2.boundingRect(mask.astype(np.uint8)), mask))
+    return result
+
+
+def mask_iou(first, second):
+    return np.count_nonzero(first & second) / np.count_nonzero(first | second)
+
+
+def detector_rank_candidates(predictor, image, gray, salience, model, trace=None):
+    from .photo_detector import boxes
+
+    detected = boxes(image, model, limit=5)
+    return detected, segment_detector_boxes(predictor, gray, salience, detected, trace)
+
+
+def segment_detector_boxes(predictor, gray, salience, detected, trace=None, *, small=False):
+    detector_masks = []
+    minimum_area = 0.0003 if small else 0.0012
+    for start in range(0, len(detected), 5):
+        masks, qualities, _ = predictor.predict(
+            box=np.asarray([box for box, _ in detected[start : start + 5]]),
+            multimask_output=False, return_logits=True,
+        )
+        for logits, quality in zip(masks.reshape(-1, *gray.shape), qualities.ravel()):
+            raw = logits > 0
+            if trace:
+                trace("raw", raw)
+            mask = clean(raw)
+            fraction = mask.mean()
+            if quality < 0.63 or not minimum_area <= fraction <= (0.06 if small else 0.72):
+                continue
+            if trace:
+                trace("eligible", mask)
+            x, y, w, h = cv2.boundingRect(mask.astype(np.uint8))
+            ratio = np.count_nonzero(logits > 1) / np.count_nonzero(logits > -1)
+            local = mask[y : y + h, x : x + w]
+            distance = np.hypot((x + w / 2) / gray.shape[1] - 0.5, (y + h / 2) / gray.shape[0] - 0.5)
+            border = sum((x <= 1, y <= 1, x + w >= gray.shape[1] - 1, y + h >= gray.shape[0] - 1))
+            score = (
+                0.55 * quality + 0.20 * ratio + 0.15 * salience[y : y + h, x : x + w][local].mean()
+                + 0.15 * min(1, fraction / 0.10) - 0.35 * distance - 0.12 * border
+            )
+            detector_masks.append(Mask(float(score), (x, y, w, h), local, int(mask.sum()), float(quality), ratio))
+    return detector_masks
+
+
+def rank_pool(
+    predictor, image, gray, salience, contours, model=None, *, adaptive=False, detail=None, trace=None,
+    question_masks=None, recovery=None,
+):
+    detected, detector_masks = detector_rank_candidates(
+        predictor, image, gray, salience, model, trace
+    ) if model else ([], [])
+    # A confident detector can supply most of the shortlist. Weak or duplicate masks still get grid coverage.
+    strong = []
+    for candidate in detector_masks:
+        if candidate.quality >= 0.88 and all(candidate.iou(other) <= 0.65 for other in strong):
+            strong.append(candidate)
+    detector_only = len(strong) >= 3 and len([score for _, score in detected if score >= 0.48]) >= 3
+    candidates = [] if adaptive and detector_only and question_masks is None else candidates_from_prompts(
+        predictor, gray, salience, contours, trace=trace
+    )
+    if model and detail is not None:
+        from .photo_detector import tiled_boxes
+
+        extra = tiled_boxes(detail, gray.shape, model, detected)
+        detector_masks += segment_detector_boxes(predictor, gray, salience, extra, trace, small=True)
+        detected += extra
+    if question_masks is not None:
+        question_masks.extend(choose_masks(candidates, gray.shape, 3))
+    represented = candidates + detector_masks
+    if recovery is not None:
+        extra = recover_small_masks(predictor, gray, salience, represented, trace=trace)
+        recovery.extend(describe(image, salience, extra, detected))
+    return describe(image, salience, represented, detected), detector_only
+
+
+def analyze(
+    frame_path, previous_path, asset_dir, geometry=None, still=False, preferences=None, *,
+    photo_strategy=None, trace=None, proposal_limit=3, question_strategy=None, photo_inventory=None,
+    inventory_limit=None, small_object_recovery=None,
+):
+    question_strategy = question_strategy or os.getenv("GM_PHOTO_QUESTIONS")
+    attention = question_strategy if question_strategy in ("attention", "ranked") else None
+    if photo_inventory is None:
+        setting = os.getenv("GM_PHOTO_INVENTORY")
+        photo_inventory = setting in ("1", "20") or attention is not None
+        if inventory_limit is None and setting == "20":
+            inventory_limit = WIDE_PHOTO_INVENTORY_LIMIT
+    inventory = still and photo_inventory
+    if inventory:
+        proposal_limit = PHOTO_INVENTORY_LIMIT if inventory_limit is None else inventory_limit
+        if proposal_limit not in (PHOTO_INVENTORY_LIMIT, WIDE_PHOTO_INVENTORY_LIMIT):
+            raise ValueError("Photo inventory limit must be 12 or 20")
     image = _load(frame_path)
     located = _geometry(geometry)
     h, w = image.shape[:2]
@@ -288,17 +606,140 @@ def analyze(frame_path, previous_path, asset_dir, geometry=None):
     candidates = propose(gray, salience, compensated["residual"] if compensated else motion)
     # Motion blur makes poor evidence; such frames still count for recognition but not for questions.
     sharpness = float(cv2.Laplacian(gray, cv2.CV_64F).var())
-    predictor, sam_status = _segment(image) if candidates else (None, "no proposals")
+    predictor, sam_status = _segment(image) if candidates or still else (None, "no proposals")
+    proposals = []
+    choices = {}
+    question_masks = None
+    question_subjects = set()
+    scene, encoder = features(cv2.cvtColor(image, cv2.COLOR_BGR2RGB)) if still and preferences else (None, None)
+    if still and predictor:
+        mode = photo_strategy or os.getenv("GM_PHOTO_RANKER")
+        tiled = mode in ("multiscale", "multiscale-small", "multiscale-coverage")
+        model = os.getenv("GM_PHOTO_DETECTOR") if tiled or mode in (None, "detector", "hybrid", "adaptive") else None
+        if small_object_recovery is None:
+            small_object_recovery = os.getenv("GM_PHOTO_RECOVERY") == "1"
+        coverage = inventory and mode == "multiscale-coverage"
+        recovery = [] if coverage and small_object_recovery else None
+        preference = preference_for(preferences, scene, encoder) if photo_strategy is None else None
+        if tiled or mode in ("learned", "hybrid", "adaptive") or preference or inventory:
+            detail = _load(frame_path, longest=1280) if tiled and model else None
+            if question_strategy == "sam":
+                question_masks = []
+            try:
+                pool, detector_only = rank_pool(
+                    predictor, image, gray, salience, candidates, model,
+                    adaptive=mode == "adaptive", detail=detail, trace=trace,
+                    question_masks=question_masks, recovery=recovery,
+                )
+            except (ValueError, OSError, cv2.error):
+                if not model:
+                    raise
+                model = None
+                sam_status += "; detector unavailable"
+                if recovery is not None:
+                    recovery.clear()
+                pool, detector_only = rank_pool(
+                    predictor, image, gray, salience, candidates, trace=trace, question_masks=question_masks,
+                    recovery=recovery,
+                )
+            if model:
+                sam_status += "+yolox-nano"
+                if detail is not None:
+                    sam_status += "; tiled detector"
+            use_model = tiled or mode in ("hybrid", "adaptive", "learned")
+            rank_mode = ("hybrid" if model else "learned") if use_model else "heuristic"
+            for number, (score, candidate, signature, terms, adjustment) in enumerate(
+                ranked(
+                    pool, rank_mode, proposal_limit, preference=None if inventory else preference,
+                    small_slot=bool(model and mode in ("multiscale", "multiscale-coverage")),
+                    favor_small=bool(model and mode == "multiscale-small"),
+                    gallery_diversity=bool(coverage),
+                    recovery=recovery or (),
+                ), 1
+            ):
+                x, y, w_box, h_box = candidate.box
+                mask = np.zeros(gray.shape, bool)
+                mask[y : y + h_box, x : x + w_box] = candidate.pixels
+                proposals.append((score, candidate.box, mask))
+                if inventory and preference:
+                    adjustment = preference(signature)
+                choices[id(mask)] = dict(
+                    rank=number, basis=rank_mode, preference=bool(adjustment),
+                    reason=selection_reason(terms, adjustment if not inventory else 0),
+                    signature=signature.tolist(),
+                    focus=candidate.score + adjustment,
+                )
+            for suggestion in question_masks or ():
+                mask = suggestion[2]
+                same = next((existing for _, _, existing in proposals if mask_iou(mask, existing) >= 0.85), None)
+                if same is None:
+                    if inventory and len(proposals) == proposal_limit:
+                        removed = next(
+                            i for i in range(len(proposals) - 1, 2, -1)
+                            if id(proposals[i][2]) not in question_subjects
+                        )
+                        proposals[removed] = suggestion
+                    else:
+                        proposals.append(suggestion)
+                    same = mask
+                question_subjects.add(id(same))
+            if detector_only and mode == "adaptive" and question_masks is None:
+                sam_status += "; detector prompts sufficient"
+        elif model:
+            try:
+                proposals = detector_proposals(predictor, image, model, trace)
+                sam_status += "+yolox-nano"
+            except (ValueError, OSError, cv2.error) as error:
+                message = str(error).strip() or type(error).__name__
+                sam_status += "; detector unavailable: " + message.splitlines()[0][:100]
+        if len(proposals) < proposal_limit and not choices:
+            discover = photo_proposals if photo_strategy == "grid" else photograph_masks
+            for suggestion in discover(predictor, gray, salience, candidates, limit=proposal_limit, trace=trace):
+                if all(mask_iou(suggestion[2], existing) <= 0.65 for _, _, existing in proposals):
+                    proposals.append(suggestion)
+                if len(proposals) == proposal_limit:
+                    break
+    if not proposals:
+        for score, (x, y, bw, bh) in candidates:
+            mask = None
+            if predictor is not None:
+                masks, _, _ = predictor.predict(box=np.array([x, y, x + bw, y + bh]), multimask_output=False)
+                mask = clean(masks[0])
+            proposals.append((score, (x, y, bw, bh), mask))
     regions = []
-    for score, (x, y, bw, bh) in candidates:
-        mask = None
-        if predictor is not None:
-            masks, _, _ = predictor.predict(box=np.array([x, y, x + bw, y + bh]), multimask_output=False)
-            mask = clean(masks[0])
-        regions.append(_locate(_region(image, (x, y, bw, bh), mask, score, asset_dir), mask, located))
-    scene, encoder = features(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+    measurements = PhotoMeasurements(image) if still and proposals else None
+    if inventory:
+        proposals = proposals[:proposal_limit]
+    for number, (score, box, mask) in enumerate(proposals, 1):
+        region = _locate(_region(image, box, mask, score, asset_dir), mask, located)
+        if measurements and mask is not None and mask.any():
+            choice = choices.get(id(mask))
+            if choice:
+                signature = choice.pop("signature")
+                region["selection"] = choice
+            else:
+                x, y, w_box, h_box = box
+                pixels = mask[y : y + h_box, x : x + w_box]
+                if pixels.any():
+                    signature = describe_signature(measurements, box, pixels)
+                else:
+                    regions.append(region)
+                    continue
+                region["selection"] = dict(
+                    rank=number, reason="Outline quality, size and position helped select this region.",
+                )
+                if predictor and not model and photo_strategy != "grid":
+                    region["selection"]["focus"] = score
+            region["selection_signature"] = dict(version=SIGNATURE_VERSION, values=signature)
+            if question_masks is not None:
+                region["selection"]["question_subject"] = id(mask) in question_subjects
+        regions.append(region)
+    if scene is None:
+        scene, encoder = features(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
     return dict(
         regions=regions,
+        **({"photo_inventory": True} if inventory else {}),
+        **({"photo_attention": True if attention == "attention" else attention} if inventory and attention else {}),
         scene_features=scene,
         encoder=encoder,
         segmentation=sam_status,
@@ -309,6 +750,28 @@ def analyze(frame_path, previous_path, asset_dir, geometry=None):
         **({k: v for k, v in compensated.items() if k != "residual"} if compensated else {}),
         compute_device=_encoder[2] if _encoder else "cpu-fallback",
     )
+
+
+def describe_signature(measurements, box, pixels):
+    candidate = Mask(0, box, pixels, int(pixels.sum()))
+    return measurements.measure(candidate)[1].tolist()
+
+
+def selection_reason(terms, adjustment):
+    if adjustment:
+        return "This looks like an object you pointed out in a similar photo."
+    if terms is None:
+        return "Outline quality, size and position helped select this region."
+    evidence = {
+        1: "SAM rated the outline highly.",
+        2: "The outline stayed stable as the mask threshold changed.",
+        10: "The outline follows a strong visible boundary.",
+        12: "The region contrasts with its immediate surroundings.",
+        13: "Several prompts found a similar outline.",
+        15: "The foreground detector and the outline agreed.",
+    }
+    strongest = max(evidence, key=lambda index: terms[index])
+    return evidence[strongest] if terms[strongest] > 0.05 else "This outline ranked among the best options in the photo."
 
 
 def segment(frame_path, prompt, asset_dir, geometry=None):
@@ -411,11 +874,15 @@ def resize(frame_path, region, direction, asset_dir, geometry=None, crop_path=No
 
 
 def _finish(image, mask, score, asset_dir, geometry, prompt):
-    h, w = image.shape[:2]
     ys, xs = np.nonzero(mask)
     box_px = (int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1))
     region = _locate(_region(image, box_px, mask, score, asset_dir), mask, _geometry(geometry))
     region["prompt"] = prompt
+    x, y, bw, bh = box_px
+    region["selection_signature"] = dict(
+        version=SIGNATURE_VERSION,
+        values=describe_signature(PhotoMeasurements(image), box_px, mask[y : y + bh, x : x + bw]),
+    )
     return region
 
 
@@ -424,11 +891,11 @@ def segment_point(frame_path, point, asset_dir, geometry=None):
     return segment(frame_path, {"points": [[point[0], point[1], True]]}, asset_dir, geometry)
 
 
-def preview(frame_path, region, asset_dir):
+def preview(frame_path, region, asset_dir, crop_path=None):
     """The frozen frame with the region's outline, for checking and correcting boundaries."""
     image = _load(frame_path)
     h, w = image.shape[:2]
-    crop = cv2.imread(str(Path(asset_dir) / region["asset"]), cv2.IMREAD_UNCHANGED)
+    crop = cv2.imread(str(crop_path or Path(asset_dir) / region["asset"]), cv2.IMREAD_UNCHANGED)
     x, y = round(region["bbox"][0] * w), round(region["bbox"][1] * h)
     mask = np.zeros((h, w), np.uint8)
     if crop is not None and crop.shape[2] == 4:

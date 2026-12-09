@@ -21,11 +21,12 @@ Open [Grounded Memory](http://localhost:3100) and enter the terminal's pairing c
 | Experiments | [/experiments](http://localhost:3100/experiments) | Freeze deterministic retrieval candidates with dataset and code identity |
 | Evaluation | [/evaluation](http://localhost:3100/evaluation) | Compare with a fixed baseline, inspect missed/incorrect evidence, return failures to Labeling |
 | Deployment | [/deployment](http://localhost:3100/deployment) | Readiness, explicit promotion, health, evidence-backed recall and explicit rollback |
+| Teach from a video | [/teach](http://localhost:3100/teach) | Guided, location-first teaching from recordings with progressive disclosure; see [TEACHING](TEACHING.md) |
 | Capture & world learning | [/capture](http://localhost:3100/capture) | Existing camera/file capture, sessions, teacher dialogue, beliefs, expectations and world learning |
 
 The original console and its existing pipeline panel are retained at `/capture`. Existing APIs, CLI commands, native iPhone capture and world-learning plans remain available.
 
-!Current overview with two starting goals and step-by-step help
+![Current overview with two starting goals and step-by-step help](images/guided-overview.jpg)
 
 This is an actual browser capture using disposable validation data. Counts reflect that temporary workflow, not field accuracy. To update it, use a disposable `GM_DATA_DIR`, pair a separate test browser with the temporary backend, and capture the overview as `docs/images/guided-overview.jpg`. Keep private source evidence out of screenshots. The older `labeling-workspace.jpg` records the interface before first-use guidance was added.
 
@@ -33,7 +34,7 @@ This is an actual browser capture using disposable validation data. Counts refle
 
 ### Observe and teach
 
-1. From Overview, choose **Start observing**. Choose **Import video**, upload a recording, then **Begin observation**; or choose **Live camera** and **Connect phone / webcam**. Native iPhone setup is in [PHONE](PHONE.md).
+1. From Overview, choose **Teach from a video** and drop in a recording; say whether it was recorded around here or elsewhere. Answer where it was recorded; watching then starts by itself and pauses again at each new scene. For live capture choose **Live camera and full console**, then **Live camera** and **Connect phone / webcam**. Native iPhone setup is in [PHONE](PHONE.md).
 2. Observe and answer a question in your own words. Leaving the place unknown does not block observation. **Later** keeps a question for another time without stopping capture.
 3. Stop live recording when finished and wait for saving. Imported videos finish at the end of processing. Inspect beliefs and their evidence in **My understanding of the world**.
 4. If you want human-reviewed recall, open **Collection**, choose **Collect saved inputs now**, inspect what arrived, and open **Labeling**. This import is separate from live learning.

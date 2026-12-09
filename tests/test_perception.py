@@ -1,6 +1,70 @@
 from grounded_memory.perception import rank_matches
 
 
+def test_photo_discovery_keeps_a_thin_occluded_mask_and_suppresses_repeated_copies():
+    import numpy as np
+    from grounded_memory.photo_discovery import photograph_masks
+
+    base = np.full((120, 120), -4, np.float32)
+    broad, thin = base.copy(), base.copy()
+    broad[25:95, 25:95] = 4
+    thin[38:51, 58:60] = 4
+    thin[62:79, 58:60] = 4
+    thin[12, 12] = 4  # unrelated detection speck
+
+    class Predictor:
+        def predict(self, *, point_coords, point_labels, return_logits):
+            size = len(point_coords)
+            logits = np.repeat(np.stack([broad, thin, thin])[None], size, axis=0)
+            return logits, np.full((size, 3), 0.91), None
+
+    gray = np.zeros(base.shape, np.uint8)
+    masks = photograph_masks(Predictor(), gray, gray, [])
+    assert len(masks) == 2
+    assert masks[0][1] == (25, 25, 70, 70)
+    assert masks[1][1] == (58, 38, 2, 41)
+    assert masks[1][2].sum() == 60
+
+
+def test_photo_detector_returns_pixel_boxes_without_categories(monkeypatch):
+    import numpy as np
+    from grounded_memory import photo_detector
+
+    output = np.zeros((1, len(photo_detector.GRID), 85), np.float32)
+    index = 10 * 52 + 20
+    output[0, index, :4] = [0, 0, np.log(4), np.log(6)]
+    output[0, index, 4:6] = [0.8, 0.9]
+
+    class Net:
+        def setInput(self, blob):
+            assert blob.shape == (1, 3, 416, 416)
+
+        def forward(self):
+            return output
+
+    monkeypatch.setattr(photo_detector, "_load_model", lambda _: Net())
+    image = np.zeros((208, 416, 3), np.uint8)
+    [(box, score)] = photo_detector.boxes(image, "unused.onnx")
+    np.testing.assert_allclose(box, [144, 56, 176, 104], atol=1e-5)
+    assert 0.71 < score < 0.73
+
+
+def test_unusable_optional_detector_preserves_sam_discovery(tmp_path, monkeypatch):
+    import numpy as np
+    from grounded_memory import perception
+
+    pixels = np.zeros((40, 40), bool)
+    pixels[10:30, 10:30] = True
+    monkeypatch.setenv("GM_PHOTO_DETECTOR", str(tmp_path / "missing.onnx"))
+    monkeypatch.setattr(perception, "_load", lambda _: np.zeros((40, 40, 3), np.uint8))
+    monkeypatch.setattr(perception, "_segment", lambda _: (object(), "sam2:fixture"))
+    monkeypatch.setattr(perception, "_encode", lambda *_: ([1.0], "fixture", None))
+    monkeypatch.setattr(perception, "photograph_masks", lambda *a, **kw: [(0.8, (10, 10, 20, 20), pixels)])
+    result = perception.analyze("fixture.jpg", None, tmp_path, still=True)
+    assert "detector unavailable" in result["segmentation"]
+    assert result["regions"][0]["bbox"] == [0.25, 0.25, 0.5, 0.5]
+
+
 def test_context_prior_disambiguates_without_erasing_appearance():
     region = {"features": [1.0, 0.0], "encoder": "fixture"}
     a = {
@@ -86,6 +150,55 @@ def test_clean_keeps_the_pointed_piece_fills_specks_and_resize_needs_a_real_chan
     assert pick_resize(current, [same, elsewhere], "larger") is None
     assert pick_resize(current, [same, bigger], "larger") is bigger
     assert pick_resize(bigger, [same, bigger], "smaller") is same
+
+
+def test_cutouts_with_same_box_and_pixels_keep_distinct_masks(tmp_path, monkeypatch):
+    import cv2
+    import numpy as np
+    from grounded_memory import perception
+
+    monkeypatch.setattr(perception, "features", lambda _: ([1.0], "fixture"))
+    frame = np.full((50, 60, 3), 125, np.uint8)
+    box = (0, 0, 60, 50)
+    first = np.ones(frame.shape[:2], bool)
+    second = first.copy()
+    second[20:30, 20:30] = False
+    a = perception._region(frame, box, first, 1.0, tmp_path)
+    b = perception._region(frame, box, second, 1.0, tmp_path)
+    assert a["asset"] != b["asset"]
+    assert cv2.imread(str(tmp_path / a["asset"]), cv2.IMREAD_UNCHANGED)[25, 25, 3] == 255
+    assert cv2.imread(str(tmp_path / b["asset"]), cv2.IMREAD_UNCHANGED)[25, 25, 3] == 0
+
+
+def test_object_pool_aligns_the_outline_with_the_encoder_crop():
+    import numpy as np
+    from grounded_memory.perception import _foreground_pool
+
+    wide = np.zeros((4, 12), dtype=bool)
+    wide[:, 4:6] = True
+    tokens = np.asarray([[1, 0], [0, 1], [1, 0], [0, 1]], dtype=float)
+    assert np.allclose(_foreground_pool(wide, tokens, 4, (4, 4), 2), [1, 0])
+    wide[:, :4] = True
+    wide[:, 4:] = False
+    assert _foreground_pool(wide, tokens, 4, (4, 4), 2) is None
+
+
+def test_tiled_detector_maps_boxes_and_preserves_distinct_overlapping_objects(monkeypatch):
+    import numpy as np
+    from grounded_memory import photo_detector
+
+    # The detail frame is twice the size of the analysis frame. The right tile starts at x=38.
+    replies = iter([
+        [(np.array([44, 20, 54, 30]), 0.8), (np.array([50, 20, 59, 30]), 0.7)],
+        [(np.array([6, 20, 16, 30]), 0.9), (np.array([0, 30, 8, 44]), 0.95)],
+        [],
+        [],
+    ])
+    monkeypatch.setattr(photo_detector, "boxes", lambda *args, **kwargs: next(replies))
+    existing = [(np.array([22, 10, 27, 15]), 0.5)]
+    result = photo_detector.tiled_boxes(np.zeros((100, 100, 3), np.uint8), (50, 50), "fixture", existing)
+    assert len(result) == 1
+    np.testing.assert_array_equal(result[0][0], [25, 10, 29.5, 15])
 
 
 def test_camera_motion_is_cancelled_and_a_moving_thing_remains():
