@@ -84,7 +84,12 @@ final class LearnerModel: ObservableObject {
     }
 
     var encoderDescription: String {
-        Perception.dinov2 != nil ? "DINOv2-small on the Neural Engine (same features as the Mac learner)"
+        #if targetEnvironment(simulator)
+        let units = "on the CPU (Simulator)"
+        #else
+        let units = "on the Neural Engine"  // Core ML's compute plan: 312 of 314 operations (DeviceSelfTest)
+        #endif
+        return Perception.dinov2 != nil ? "DINOv2-small \(units) (same features as the Mac learner)"
             : "Apple Vision feature print (DINOv2 model not bundled)"
     }
 

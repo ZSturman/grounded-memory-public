@@ -14,14 +14,14 @@ import Vision
 enum Condition: String, CaseIterable {
     case original
     case dark, bright, warm, lowContrast
-    case rotated, mirrored, closer, wider
+    case rotated, mirrored, closer, wider, distant
     case plainBackground, busyBackground
 
     var group: String {
         switch self {
         case .original: "original"
         case .dark, .bright, .warm, .lowContrast: "lighting"
-        case .rotated, .mirrored, .closer, .wider: "angle and framing"
+        case .rotated, .mirrored, .closer, .wider, .distant: "angle, distance and framing"
         case .plainBackground, .busyBackground: "background"
         }
     }
@@ -37,6 +37,7 @@ enum Condition: String, CaseIterable {
         case .mirrored: "seen from the other side (mirrored)"
         case .closer: "closer (inner 70% of the box)"
         case .wider: "farther (box + 60% surroundings)"
+        case .distant: "far away (object only 40 px across)"
         case .plainBackground: "cut out onto a plain background"
         case .busyBackground: "cut out onto another photo"
         }
@@ -75,6 +76,13 @@ struct SuiteImages {
             out = source.clampedToExtent().transformed(by: t)
         case .mirrored:
             out = source.transformed(by: CGAffineTransform(scaleX: -1, y: 1).translatedBy(x: -extent.width, y: 0))
+        case .distant:
+            // What a camera resolves of an object across the room: the detail of a 40 px crop.
+            let scale = 40 / max(extent.width, extent.height)
+            guard scale < 1, let small = render(source.applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: scale]),
+                                                extent: source.applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: scale]).extent.integral)
+            else { return crop }
+            return small
         case .plainBackground, .busyBackground:
             guard let mask = foreground(crop) else { return nil }
             let background: CIImage

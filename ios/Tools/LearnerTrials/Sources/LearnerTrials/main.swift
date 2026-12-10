@@ -61,6 +61,37 @@ func load(_ id: String) throws -> CGImage {
 
 func rect(_ b: [Double]) -> CGRect { CGRect(x: b[0], y: b[1], width: b[2], height: b[3]) }
 
+// --device=selftest-run.json: compare a physical iPhone's DeviceSelfTest run (Debug app,
+// GM_SELFTEST=run, copied back with devicectl) with this Mac: features of the same teacher boxes and
+// the categories trial's outcomes. Writes build/ios-trials/device-dinov2.md.
+if let arg = args.first(where: { $0.hasPrefix("--device=") }) {
+    let run = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: String(arg.dropFirst("--device=".count))))) as! [String: Any]
+    let deviceFeatures = run["features"] as! [String: [Double]]
+    var cosines: [(String, Double)] = []
+    for (id, f) in deviceFeatures.sorted(by: { $0.key < $1.key }) {
+        let photo = try load(id)
+        let view = try Perception.view(of: photo, box: rect(manifest.images[id]!.teacher.box), session: id, placeID: nil, asset: nil, scene: nil)
+        cosines.append((id, cosine(view.features, f)))
+    }
+    let sorted = cosines.map(\.1).sorted()
+    var md = "# iPhone and Mac: the same learner on the same photos\n\n"
+    md += "Device run started \(run["started"] ?? "?"), encoder `\(run["encoder"] ?? "?")`. The Mac side uses the same Core ML model "
+    md += "(`ios/App/Models/DINOv2Small.mlpackage`) through LearnerTrials.\n\n"
+    md += String(format: "Feature agreement on %d teacher boxes: cosine median %.4f, minimum %.4f (%@).\n\n", sorted.count, sorted[sorted.count / 2], sorted[0],
+                 cosines.min(by: { $0.1 < $1.1 })!.0)
+    for key in ["categories", "categoriesConfirming"] {
+        guard let dev = run[key] as? [[String: Any]],
+              let macData = try? Data(contentsOf: out.appendingPathComponent(key == "categories" ? "report-dinov2.json" : "report-dinov2-confirm.json")),
+              let mac = (try JSONSerialization.jsonObject(with: macData) as? [String: Any])?["categories"] as? [[String: Any]] else { continue }
+        let same = zip(dev, mac).filter { ($0["outcome"] as? String) == ($1["outcome"] as? String) }.count
+        let dp = zip(dev, mac).map { abs(($0["probability"] as! Double) - ($1["probability"] as! Double)) }.max() ?? 0
+        md += "- \(key == "categories" ? "Answer-only teacher" : "Confirming teacher"): \(same) of \(dev.count) photos have the same outcome on both; largest probability difference \(String(format: "%.3f", dp)).\n"
+    }
+    try md.write(to: out.appendingPathComponent("device-dinov2.md"), atomically: true, encoding: .utf8)
+    print(md)
+    exit(0)
+}
+
 // --suite: the reliability suite (Suite.swift); with --dinov2 it also times the model load.
 if args.contains("--suite") {
     let model = Perception.dinov2 == nil ? nil : root.appendingPathComponent("ios/App/Models/DINOv2Small.mlpackage")

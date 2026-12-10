@@ -6,7 +6,8 @@ A local experience-driven world model that learns sensory patterns, asks questio
 
 - **Implemented and tested:** the Mac world model and console; the V1 learner (recognize, ask, teach, correct, withdraw) on the iPhone with no server, and the test → teach → validate loop. Checked by Python and Swift tests, a parity fixture shared by the Python, Swift and TypeScript versions, real-photo trials, and an automated simulator run of the app.
 - **Experimental:** deciding that something is new. It is measured on a few dozen licensed photos, not calibrated, and still names fine-grained look-alikes wrongly in cluttered scenes.
-- **Not yet verified:** a camera session, Vision outlines and speed on a physical iPhone. Model provisioning downloads optional weights; the apps never download models at runtime.
+- **Verified on a physical iPhone (16 Pro Max), with the licensed trial photos:** the same recognition outcome as the Mac on all 36 photos, Vision outlines, reinforcement, a correction, Undo and memory after relaunch; about 53 ms per view, with Core ML planning the model on the Neural Engine. See docs/ON_DEVICE.md.
+- **Not yet verified:** taking photos with the iPhone camera, Live mode, and tapping through the interface on the phone (the interface is tested on the simulator). Model provisioning downloads optional weights; the apps never download models at runtime.
 
 [Project portfolio](https://zacharysturman.com/projects/grounded-memory)
 

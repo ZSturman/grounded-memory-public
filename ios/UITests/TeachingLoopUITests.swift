@@ -76,7 +76,17 @@ final class TeachingLoopUITests: XCTestCase {
     }
 
     func testATeachingSessionReachesValidation() {
+        // Empty memory: what a first-time user sees on each tab.
+        app.tabBars.buttons["Teach"].tap()
+        screenshot("0-teach-empty")
+        app.tabBars.buttons["What I know"].tap()
+        screenshot("0-what-i-know-empty")
+        app.tabBars.buttons["Loop"].tap()
+        screenshot("0-loop-empty")
+        app.tabBars.buttons["Live"].tap()
+        screenshot("0-live")
         var headlines: [String] = []
+        var confirmedShot = false
         for (i, photo) in photos.enumerated() {
             show(i)
             if i == 0 {
@@ -85,6 +95,11 @@ final class TeachingLoopUITests: XCTestCase {
             }
             if i == photos.count - 3 { screenshot("2-later-question") }
             headlines.append(answer(truth(photo)))
+            if i == 1 { screenshot("1b-learned-notice") }
+            if !confirmedShot, app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Confirmed'")).firstMatch.exists {
+                confirmedShot = true
+                screenshot("2b-confirmed-notice")
+            }
         }
         print("HEADLINES", headlines)
         // Later views of taught kinds are offered by name before the teacher says anything.
@@ -115,11 +130,17 @@ final class TeachingLoopUITests: XCTestCase {
         }
         let undo = app.buttons["undo-teaching"]
         XCTAssertTrue(undo.waitForExistence(timeout: 5))
+        screenshot("5b-undo-offered")
         undo.tap()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Withdrawn'")).firstMatch.waitForExistence(timeout: 5))
         app.tabBars.buttons["What I know"].tap()
         XCTAssertTrue(app.staticTexts["mug"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["teapot"].exists, "a withdrawn teaching no longer counts")
+        app.staticTexts["mug"].tap()
+        XCTAssertTrue(app.staticTexts["Evidence"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)                   // let the push transition finish
+        screenshot("5c-mug-detail")
+        app.navigationBars.buttons.firstMatch.tap()
 
         // Memory survives a restart: the same kinds, the same loop.
         app.terminate()

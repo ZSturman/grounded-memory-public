@@ -72,7 +72,7 @@ struct CategoryDetail: View {
                                      : s.exception ? "Taught here as an exception" : "Taught").font(.subheadline)
                             }
                             if let before = s.before {
-                                Text("Before you said: \(before.top.map(model.learner.memory.label) ?? "nothing") (\(before.decision.rawValue))")
+                                Text(beforeWords(before.decision, before.top.map(model.learner.memory.label)))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             if s.withdrawn { Text("Withdrawn — kept in history, no longer used").font(.caption).foregroundStyle(.red) }
@@ -106,4 +106,16 @@ struct Thumbnail: View {
 
 extension String {
     func ifEmpty(_ fallback: String) -> String { isEmpty ? fallback : self }
+}
+
+/// What the learner said before the teacher replied, in the words the Teach card uses.
+func beforeWords(_ decision: Decision, _ guess: String?) -> String {
+    guard let guess else { return "Before you answered: new to me" }
+    switch decision {
+    case .known: return "Before you answered: recognized as \(guess)"
+    case .tentative: return "Before you answered: checking, \(guess)?"
+    case .ambiguous: return "Before you answered: two possibilities, \(guess) first"
+    case .similar: return "Before you answered: looks similar to \(guess)"
+    case .novel: return "Before you answered: new to me"
+    }
 }

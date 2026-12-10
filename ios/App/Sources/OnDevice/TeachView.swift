@@ -14,6 +14,7 @@ struct TeachView: View {
     @State private var camera = false
     @State private var notice: String?
     @State private var undo: String?
+    @State private var failed = false
     var incoming: Binding<CGImage?>?
 
     var body: some View {
@@ -25,7 +26,14 @@ struct TeachView: View {
                         PhotoCanvas(photo: photo, selected: selected) { point in Task { await choose(at: point) } }
                         if working { ProgressView("Looking…") }
                         if let assessed {
+                            if let selected, small(selected, in: photo.image) {
+                                // Measured: at 40 px across, the learner names few things and asks instead.
+                                Label("This thing is small in the photo. If I'm unsure, a closer photo usually helps.", systemImage: "arrow.up.left.and.arrow.down.right")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                             QuestionCard(view: assessed.view, recognition: assessed.recognition) { result, sighting in
+                                failed = false
                                 notice = result
                                 undo = sighting
                                 self.assessed = nil
@@ -41,7 +49,8 @@ struct TeachView: View {
                     }
                     if let notice {
                         HStack(alignment: .firstTextBaseline) {
-                            Label(notice, systemImage: "checkmark.circle").font(.footnote)
+                            Label(notice, systemImage: failed ? "exclamationmark.triangle" : "checkmark.circle").font(.footnote)
+                                .foregroundStyle(failed ? .red : .primary)
                             Spacer(minLength: 8)
                             if let undo {
                                 // The teacher's own mistake: withdraw it. The record stays; its effect goes.
@@ -75,6 +84,11 @@ struct TeachView: View {
         }
     }
 
+    /// Under about 100 pixels across, a region holds little detail for the encoder.
+    private func small(_ box: CGRect, in image: CGImage) -> Bool {
+        max(box.width * CGFloat(image.width), box.height * CGFloat(image.height)) < 100
+    }
+
     private var intro: some View {
         VStack(spacing: 10) {
             Image(systemName: "sparkle.magnifyingglass").font(.system(size: 44)).foregroundStyle(.tint)
@@ -106,9 +120,13 @@ struct TeachView: View {
         HStack {
             ForEach(Array(paths.enumerated()), id: \.offset) { i, path in
                 Button("uitest-photo-\(i)") {
-                    if let image = UIImage(contentsOfFile: path), let cg = ImageTools.upright(image) { Task { await open(cg) } }
+                    // On a physical iPhone the Mac path doesn't exist; Debug builds carry the trial photos.
+                    let name = (path as NSString).lastPathComponent
+                    let local = FileManager.default.fileExists(atPath: path) ? path
+                        : Bundle.main.path(forResource: name, ofType: nil, inDirectory: "UITestPhotos")
+                    if let local, let image = UIImage(contentsOfFile: local), let cg = ImageTools.upright(image) { Task { await open(cg) } }
                 }
-                .font(.caption2)
+                .font(.system(size: 3))
                 .opacity(0.05)
             }
         }
@@ -150,7 +168,11 @@ struct TeachView: View {
         working = true
         selected = box
         defer { working = false }
-        do { assessed = try await model.assess(photo, box: box) } catch { notice = error.localizedDescription }
+        do { assessed = try await model.assess(photo, box: box) } catch {
+            failed = true
+            undo = nil
+            notice = "Couldn't look at that: \(error.localizedDescription) Try tapping a larger area."
+        }
     }
 }
 

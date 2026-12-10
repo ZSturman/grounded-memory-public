@@ -41,12 +41,14 @@ struct LoopView: View {
                         Text("Validation starts after \(Loop.minimumViews) taught views of at least \(Loop.minimumCategories) kinds.").foregroundStyle(.secondary)
                     }
                     Button(model.validating ? "Validating…" : "Validate now") { model.validate() }.disabled(model.validating)
-                    if let note = model.lastDeployment { Text(note).font(.footnote).foregroundStyle(.secondary) }
+                    if let note = model.lastDeployment, note != model.learner.runs.last?.reason {
+                        Text(note).font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
-                Section("Deployed policy") {
+                Section {
                     let p = model.learner.policy
-                    LabeledContent("Policy", value: p.name)
-                    LabeledContent("Name without asking at", value: "≥ \(Int(p.known * 100))%, ahead by \(Int(p.knownMargin * 100))%")
+                    LabeledContent("Setting in use", value: p.name)
+                    LabeledContent("Names without asking when", value: "≥ \(Int(p.known * 100))% sure, \(Int(p.knownMargin * 100)) points ahead of the next guess")
                     if model.learner.runs.count > 1 {
                         Chart(model.learner.runs) { run in
                             if let t = run.results[run.chosen] {
@@ -57,19 +59,25 @@ struct LoopView: View {
                         .chartYScale(domain: 0...1)
                         .frame(height: 140)
                     }
+                } header: {
+                    Text("How sure I must be")
+                } footer: {
+                    Text("Validation compares the settings above on held-out views and switches only if another names more of them without new confident mistakes.")
                 }
                 Section {
                     let d = model.diagnostics
                     LabeledContent("Model load", value: d.modelLoad.map { String(format: "%.0f ms", $0 * 1000) } ?? "—")
                         .accessibilityIdentifier("diag-model")
                     LabeledContent("Memory load", value: String(format: "%.0f ms, %d events", d.memoryLoad * 1000, d.events))
-                    LabeledContent("Features per view (median)", value: d.perception.isEmpty ? "—" : String(format: "%.0f ms", median(d.perception) * 1000))
+                    LabeledContent("Features per view (median)", value: d.perception.isEmpty ? "after the next photo" : String(format: "%.0f ms", median(d.perception) * 1000))
                         .accessibilityIdentifier("diag-features")
-                    LabeledContent("Recognition (median)", value: d.recognition.isEmpty ? "—" : String(format: "%.1f ms", median(d.recognition) * 1000))
+                    LabeledContent("Recognition (median)", value: d.recognition.isEmpty ? "after the next photo" : String(format: "%.1f ms", median(d.recognition) * 1000))
                     LabeledContent("Memory in use", value: String(format: "%.0f MB", d.footprintMB))
                         .accessibilityIdentifier("diag-memory")
                 } header: {
                     Text("Speed on this iPhone")
+                } footer: {
+                    Text("Measured since the app opened. The first launch after installing includes compiling the model for this iPhone.")
                 }
                 Section {
                     LabeledContent("Encoder", value: model.encoderDescription)
@@ -152,7 +160,7 @@ struct ValidationTable: View {
     var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
             GridRow {
-                Text("Policy").bold(); Text("Named ✓").bold(); Text("Wrong").bold(); Text("Right 1st").bold()
+                Text("Setting").bold(); Text("Named ✓").bold(); Text("Wrong").bold(); Text("Right 1st").bold()
             }
             .font(.caption)
             ForEach(Loop.candidates, id: \.name) { p in

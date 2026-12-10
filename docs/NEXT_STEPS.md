@@ -1,5 +1,10 @@
 # Next steps
 
+## December 10, 2026 — physical iPhone validation
+
+- **Done:** a Debug-only in-app self-test (`DeviceSelfTest`, launched with `devicectl`) ran the trial photos on an iPhone 16 Pro Max: every outcome matched the Mac, the never-taught kettle was asked about, Undo held, memory survived a relaunch; speed and memory were measured. The reliability suite gained a far-away condition (2 of 18 named, none wrongly), and the app now suggests a closer photo for small things. Loop-screen wording, decision codes in What I know and error display were fixed after screenshot review.
+- **Open:** camera, Live mode and touch interaction on the phone (XCUITest on the device needs Face ID approval); recalibrating the related-kind weight on a household photo set.
+
 ## December 9, 2026 — on-device learner reliability
 
 - **Done:** repeated confirmations are stored as passed tests rather than examples; calibration counts independent things, not photos; recognition asks whether a whole category agrees; "something else" allows for related kinds. Results and limits: docs/ON_DEVICE.md.

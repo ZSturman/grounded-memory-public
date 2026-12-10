@@ -9,6 +9,9 @@ struct GroundedMemoryApp: App {
     var body: some Scene {
         WindowGroup {
             OnDeviceRoot().environmentObject(app).environmentObject(learner)
+                #if DEBUG
+                .task { DeviceSelfTest.runIfRequested(learner) }
+                #endif
         }
     }
 }

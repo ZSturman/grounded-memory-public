@@ -36,11 +36,26 @@ targets:
         product: GroundedLearner
       - package: GroundedKit
         product: GroundedVision
+    postBuildScripts:
+      # Debug only: the licensed trial photos and answer key (make recognition-trials ARGS=--fetch) so the UI test and DeviceSelfTest
+      # can feed the same photos on a physical iPhone, where Mac paths don't exist.
+      - name: Copy UI-test photos (Debug)
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = "Debug" ] && [ -d "$SRCROOT/../build/test-images" ]; then
+            mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/UITestPhotos"
+            cp "$SRCROOT"/../build/test-images/*.jpg "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/UITestPhotos/"
+            cp "$SRCROOT"/../docs/TEST_IMAGES.json "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/UITestPhotos/"
+          fi
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zacharysturman.groundedmemory
         PRODUCT_NAME: Grounded Memory
         TARGETED_DEVICE_FAMILY: "1"
+      configs:
+        # The photo copy above reads outside the declared inputs.
+        Debug:
+          ENABLE_USER_SCRIPT_SANDBOXING: false
     info:
       path: Generated/GroundedMemory-Info.plist
       properties:
